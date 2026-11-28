@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<meta name="author" content="Shahi Ayad Ftah">
+<meta name="description" content="Shahi Ftah — informatiker fra UiO og masterstudent i entreprenørskap og innovasjonsledelse. Backend, sikkerhet og ting folk trenger.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shahiftah.me">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/Image.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahiftah.me">
+<meta property="og:title" content="Shahi Ftah — Masterstudent i entreprenørskap, innovasjon & IT">
+<meta property="og:description" content="Masterstudent ved UiO med bakgrunn i informatikk, programmering og systemarkitektur.">
+<meta property="og:image" content="https://shahiftah.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Shahi Ftah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   Rolig, selvsikker, Apple-aktig produktside — personen som produkt.
+  IDEA    En produktlansering: hero, bento-kort med «funksjoner», store tall, mørke scener.
+  PICTURE Fingerdeteksjon-skjermen: en hånd med 21 landemerker, live i et vindu.
+  COLOUR  Hvitt/#f5f5f7, blekksvart #1d1d1f, Apple-blå #0071e3. Svarte scener for kontrast.
+  TYPE    SF Pro der den finnes, ellers Inter. Store titler, stram sporing.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:#fbfbfd; --bg2:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --mute:#6e6e73; --hair:rgba(0,0,0,.08);
+  --blue:#0071e3; --blue-h:#0077ed; --link:#0066cc;
+  --night:#000; --night-ink:#f5f5f7; --night-mute:#86868b;
+  --glass:rgba(251,251,253,.72);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --r:28px; --ease:cubic-bezier(.25,.1,.25,1); --spring:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#000; --bg2:#0b0b0c; --card:#161617; --ink:#f5f5f7; --mute:#a1a1a6; --hair:rgba(255,255,255,.1);
+  --link:#2997ff; --night:#161617; --glass:rgba(22,22,23,.72)}}
+:root[data-theme=dark]{
+  --bg:#000; --bg2:#0b0b0c; --card:#161617; --ink:#f5f5f7; --mute:#a1a1a6; --hair:rgba(255,255,255,.1);
+  --link:#2997ff; --night:#161617; --glass:rgba(22,22,23,.72); color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.022em;
+     -webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(0,125,250,.6);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 14px;border-radius:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+/* ---------- Glass-meny ---------- */
+.nav{position:sticky;top:0;z-index:50;height:52px;background:var(--glass);
+     backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+     border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--hair)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:600;font-size:17px;color:var(--ink);letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);opacity:.8;font-size:13px;letter-spacing:-.01em;transition:opacity .2s}
+.nav ul a:hover,.nav ul a.on{opacity:1;text-decoration:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 22px;border-radius:980px;
+      background:var(--blue);color:#fff;font-size:17px;font-weight:400;letter-spacing:-.02em;transition:background .2s,transform .2s var(--spring)}
+.pill:hover{background:var(--blue-h);text-decoration:none}
+.pill:active{transform:scale(.97)}
+.pill.sm{min-height:32px;padding:0 15px;font-size:13px}
+.more{font-size:17px;white-space:nowrap}
+.more::after{content:" ›";font-size:1.15em}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:76px 0 0}
+.eyebrow{font-size:21px;font-weight:600;color:var(--mute);margin:0 0 8px;letter-spacing:-.01em}
+h1{font-size:clamp(44px,8vw,88px);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0;text-wrap:balance}
+h1 .soft{background:linear-gradient(90deg,#0071e3,#7a5cff 55%,#d14fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(19px,2.3vw,24px);line-height:1.35;color:var(--mute);max-width:640px;margin:20px auto 0;letter-spacing:-.015em;text-wrap:balance}
+.ctas{display:flex;gap:26px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:32px}
+
+/* Hero-skjerm */
+.stage{margin:64px auto 0;max-width:980px;perspective:1600px}
+.device{border-radius:22px;background:#0a0a0b;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.08),0 40px 100px -20px rgba(0,30,80,.35);
+        transform:rotateX(14deg) scale(.94);transform-origin:50% 100%;transition:transform 1.2s var(--spring)}
+.device.flat{transform:none}
+.screen{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9.6;
+        background:radial-gradient(120% 90% at 30% 20%,#2a3550 0%,#141a2b 45%,#07080d 100%)}
+.screen .chrome{position:absolute;inset:0 0 auto;height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;
+                background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);z-index:2}
+.screen .chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.screen .chrome i:nth-child(2){background:#febc2e}.screen .chrome i:nth-child(3){background:#28c840}
+.screen .chrome span{margin:0 auto;color:rgba(255,255,255,.5);font-size:12px;letter-spacing:0;padding-right:50px}
+.screen svg.hand{position:absolute;left:0;right:0;top:34px;width:100%;height:calc(100% - 34px)}
+.hud{position:absolute;z-index:3;color:#fff;font-size:13px;letter-spacing:0;background:rgba(255,255,255,.1);text-align:left;
+     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px}
+.hud b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.hud.l{left:22px;bottom:22px}.hud.r{right:22px;top:56px;text-align:right}
+.hud .live{display:inline-flex;align-items:center;gap:6px;color:#30d158}
+.hud .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#30d158;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(48,209,88,.6)}70%,100%{box-shadow:0 0 0 8px rgba(48,209,88,0)}}
+.hand .bone{stroke:rgba(255,255,255,.55);stroke-width:2.2;stroke-linecap:round}
+.hand .pt{fill:#fff}
+.hand .tip{fill:#0a84ff}
+.hand .ring{fill:none;stroke:#0a84ff;stroke-width:1.5;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.hand .grp{animation:sway 6s ease-in-out infinite;transform-origin:200px 372px}
+@keyframes sway{50%{transform:rotate(-3deg) translateY(-4px)}}
+
+/* ---------- Tall ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:96px 0 24px;text-align:center}
+.stat b{display:block;font-size:clamp(40px,5.4vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:8px;color:var(--mute);font-size:15px}
+
+/* ---------- Seksjoner ---------- */
+section{padding:110px 0}
+.head{max-width:760px;margin:0 0 48px}
+h2{font-size:clamp(36px,5.2vw,56px);line-height:1.07;font-weight:700;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.sub{font-size:clamp(19px,2vw,21px);color:var(--mute);margin:14px 0 0;line-height:1.4;text-wrap:balance}
+.alt{background:var(--bg2)}
+
+/* ---------- Bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.tile{position:relative;border-radius:var(--r);background:var(--card);overflow:hidden;padding:34px 34px 0;display:flex;flex-direction:column;
+      color:var(--ink);min-height:480px;box-shadow:0 1px 0 var(--hair);
+      transition:transform .6s var(--spring),box-shadow .6s var(--spring),opacity 1s var(--ease)}
+.tile:hover{text-decoration:none;transform:translateY(-4px) scale(1.005);box-shadow:0 24px 60px -24px rgba(0,0,0,.25)}
+.tile.s6{grid-column:span 6}.tile.s3{grid-column:span 3}.tile.s2{grid-column:span 2}
+.tile.dark{background:#000;color:#f5f5f7}.tile.dark .tag,.tile.dark p{color:#a1a1a6}
+.tag{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:-.01em}
+.tile h3{font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:700;letter-spacing:-.035em;margin:6px 0 0;text-wrap:balance;padding-right:40px}
+.tile p{margin:10px 0 0;color:var(--mute);font-size:17px;max-width:46ch}
+.tile .go{position:absolute;right:22px;top:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+          background:var(--bg2);color:var(--ink);font-size:17px;transition:transform .4s var(--spring)}
+.tile.dark .go{background:#1d1d1f;color:#f5f5f7}
+.tile:hover .go{transform:rotate(45deg)}
+.art{margin-top:auto;padding-top:28px;display:flex;justify-content:center;align-items:flex-end}
+
+/* Bursdag – iOS-liste */
+.ios{width:min(100%,330px);background:var(--bg2);border-radius:22px 22px 0 0;padding:16px 14px 0;box-shadow:0 0 0 1px var(--hair)}
+.ios .t{font-size:24px;font-weight:700;letter-spacing:-.03em;padding:0 6px 10px}
+.ios .row{display:flex;align-items:center;gap:12px;background:var(--card);padding:11px 12px;border-bottom:1px solid var(--hair)}
+.ios .row:first-of-type{border-radius:12px 12px 0 0}
+.ios .row.last{border-bottom:0;border-radius:0 0 12px 12px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;flex:none}
+.ios .n{flex:1;font-size:15px;line-height:1.2}.ios .n small{display:block;color:var(--mute);font-size:13px}
+.badge{font-size:12px;font-weight:600;color:#fff;background:#ff375f;border-radius:980px;padding:3px 9px;white-space:nowrap}
+.note{font-size:12px;color:var(--mute);margin-top:10px;text-align:center;padding-bottom:12px;letter-spacing:0}
+
+/* Chat */
+.chat{width:min(100%,360px);display:flex;flex-direction:column;gap:8px;padding-bottom:34px}
+.b{max-width:82%;padding:9px 14px;border-radius:20px;font-size:15px;line-height:1.35;letter-spacing:-.01em}
+.b.me{align-self:flex-end;background:#0a84ff;color:#fff;border-bottom-right-radius:6px}
+.b.ai{align-self:flex-start;background:#e9e9eb;color:#000;border-bottom-left-radius:6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .b.ai{background:#26262a;color:#f5f5f7}}
+:root[data-theme=dark] .b.ai{background:#26262a;color:#f5f5f7}
+.typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:7px;height:7px;border-radius:50%;background:#8e8e93;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4}}
+
+/* UDP */
+.udp{width:100%;max-width:420px;height:auto;padding-bottom:40px;overflow:visible}
+.udp .node{fill:var(--bg2);stroke:var(--hair)}
+.udp text{font:600 14px var(--font);fill:var(--ink);letter-spacing:-.01em}
+.udp .wire{stroke:var(--mute);opacity:.4;stroke-width:2;stroke-dasharray:4 6}
+.pkt{animation:fly 2.6s var(--ease) infinite}
+.ack{animation:back 2.6s var(--ease) infinite}
+@keyframes fly{0%{transform:translateX(0);opacity:0}10%{opacity:1}45%{transform:translateX(160px);opacity:1}50%,100%{transform:translateX(160px);opacity:0}}
+@keyframes back{0%,50%{transform:translateX(0);opacity:0}58%{opacity:1}92%{transform:translateX(-160px);opacity:1}100%{opacity:0;transform:translateX(-160px)}}
+
+/* Gester */
+.gest{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:34px}
+.gest div{background:#1d1d1f;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px 22px;font-size:17px;font-weight:600;color:#f5f5f7;letter-spacing:-.02em}
+.gest b{display:block;font-size:44px;line-height:1;color:#0a84ff;letter-spacing:-.04em;margin-bottom:12px}
+.gest span{display:block;color:#a1a1a6;font-weight:500;font-size:15px;margin-top:2px}
+.gest div:first-child{border-color:rgba(10,132,255,.55);box-shadow:0 0 0 4px rgba(10,132,255,.12)}
+/* Mørke diagrammer */
+.ev{width:100%;height:auto;padding-bottom:34px;display:block}
+#ev{max-height:240px}
+.ev .bus{stroke:#30d158;stroke-width:3;stroke-linecap:round}
+.ev .svc{fill:#1d1d1f;stroke:rgba(255,255,255,.12)}
+.ev text{font:600 15px var(--font);fill:#f5f5f7;letter-spacing:-.01em}
+.ev .lnk{stroke:rgba(255,255,255,.22);stroke-width:1.5}
+.ev .spark{fill:#30d158}
+.ev .num{font-size:40px;font-weight:700;fill:#0a84ff;letter-spacing:-.03em}
+.ev .lbl{fill:#a1a1a6;font-weight:500}
+
+/* Labyrint */
+.maze{width:min(100%,250px);aspect-ratio:1;margin-bottom:34px}
+.maze .w{stroke:var(--ink);stroke-width:2;stroke-linecap:round;opacity:.85}
+.maze .sol{fill:none;stroke:#ff9f0a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.tile.in .maze .sol{transition:stroke-dashoffset 2.4s var(--ease) .3s;stroke-dashoffset:0}
+
+/* Små kort */
+.mini{min-height:260px;padding-bottom:30px}
+.mini .ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:auto;font-size:15px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.mini h3{font-size:24px;margin-top:22px}
+
+/* ---------- Ord som lyser opp ---------- */
+.statement{background:var(--night);color:var(--night-ink);padding:150px 0}
+.statement p.big{font-size:clamp(30px,4.6vw,52px);line-height:1.15;font-weight:600;letter-spacing:-.035em;margin:0;max-width:960px}
+.statement .w{opacity:.18;transition:opacity .3s linear}
+.statement .w.lit{opacity:1}
+.statement .w.hl{background:linear-gradient(90deg,#2997ff,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.statement .by{color:var(--night-mute);margin-top:36px;font-size:17px}
+
+/* ---------- Erfaring ---------- */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{background:var(--card);border-radius:var(--r);padding:34px}
+.panel.full{grid-column:1/-1}
+.panel h3{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:0 0 18px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-top:1px solid var(--hair)}
+.list li:first-child{border-top:0;padding-top:0}
+.list b{font-weight:600;display:block;font-size:17px}
+.list span{color:var(--mute);font-size:15px}
+.list .yr{color:var(--mute);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.list .now{color:#fff;background:var(--blue);border-radius:980px;padding:2px 10px;font-size:13px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg2);border-radius:980px;padding:8px 14px;font-size:15px;letter-spacing:-.01em}
+.panel .grp+.grp{margin-top:22px}
+.panel .lab{font-size:13px;color:var(--mute);margin-bottom:10px;font-weight:600}
+
+/* ---------- Sertifikater (karusell) ---------- */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:4px 22px 24px;margin:0 -22px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.cert{flex:0 0 260px;scroll-snap-align:start;background:var(--bg2);border-radius:22px;padding:24px;min-height:200px;display:flex;flex-direction:column}
+.cert .org{font-size:13px;color:var(--mute);font-weight:600}
+.cert h4{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.025em;margin:8px 0 0}
+.cert .ok{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:6px;color:#248a3d;font-size:14px;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cert .ok{color:#30d158}}
+:root[data-theme=dark] .cert .ok{color:#30d158}
+.railnav{display:flex;justify-content:flex-end;gap:12px;margin-top:4px}
+.rbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font:400 22px/1 var(--font);cursor:pointer;
+      transition:transform .2s var(--spring),opacity .2s}
+.rbtn:hover{transform:scale(1.06)}.rbtn:disabled{opacity:.35;cursor:default;transform:none}
+
+/* ---------- Kontakt ---------- */
+.contact{background:var(--night);color:var(--night-ink);text-align:center;padding:140px 0}
+.contact h2{font-size:clamp(44px,7vw,80px)}
+.contact .sub{color:var(--night-mute)}
+.contact .mail{display:block;margin-top:18px;color:var(--night-mute);font-size:15px}
+.contact .more{color:#2997ff}
+
+footer{background:var(--bg2);color:var(--mute);font-size:13px;letter-spacing:-.01em;padding:0 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px}
+footer a{color:var(--ink);opacity:.8}
+
+/* ---------- Innfasing ---------- */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--spring)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}
+.tile.rv.in:hover{transform:translateY(-4px) scale(1.005)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.device{transform:none}.statement .w{opacity:1}
+  .maze .sol{stroke-dashoffset:0}
+}
+
+@media (max-width:900px){
+  .tile.s3{grid-column:span 6}
+  .bento .mini{grid-column:span 3}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .nav ul{display:none}
+  .hero{padding-top:52px}
+  .eyebrow{font-size:17px}
+  .stage{margin-top:44px}
+  .device{padding:6px;border-radius:18px}
+  .screen{aspect-ratio:4/5;border-radius:13px}
+  .screen .chrome span{display:none}
+  .hud{font-size:11px;padding:8px 11px}.hud b{font-size:17px}
+  .hud.r{top:46px;right:10px}.hud.l{left:10px;bottom:10px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px;padding-top:72px}
+  section{padding:80px 0}
+  .statement{padding:100px 0}
+  .tile{padding:28px 24px 0;min-height:0;border-radius:24px}
+  .bento .mini{grid-column:span 6;min-height:0}
+  .mini .ico{margin-bottom:0}
+  .tile.mini{padding-bottom:28px}
+  .gest{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:24px}
+  .gest div{padding:16px;font-size:15px}.gest b{font-size:34px;margin-bottom:8px}.gest span{font-size:13px}
+  #ev{max-height:none;max-width:340px;margin:0 auto}
+  .panel{padding:26px 22px}
+  .list li{grid-template-columns:minmax(0,1fr)}
+  .list .yr{text-align:left}
+  .contact{padding:100px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+
+<nav class="nav" id="nav" aria-label="Hovedmeny">
+  <div class="wrap">
+    <a class="brand" href="#top">Shahi Ftah</a>
+    <ul>
+      <li><a href="#arbeid">Arbeid</a></li>
+      <li><a href="#om">Om meg</a></li>
+      <li><a href="#erfaring">Erfaring</a></li>
+      <li><a href="#sertifikater">Sertifikater</a></li>
+    </ul>
+    <a class="pill sm" href="#kontakt">Ta kontakt</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow rv">Informatiker · UiO</p>
+      <h1 class="rv d1">Bygger systemer.<br><span class="soft">Forstår forretningen.</span></h1>
+      <p class="lede rv d2">Master i entreprenørskap og innovasjon. Backend, sikkerhet og ting folk faktisk trenger.</p>
+      <div class="ctas rv d2">
+        <a class="pill" href="#arbeid">Se arbeidet mitt</a>
+        <a class="more" href="#kontakt">Ta kontakt</a>
+      </div>
+
+      <div class="stage">
+        <div class="device" id="device">
+          <div class="screen" role="img" aria-label="Fingerdeteksjon: en hånd med 21 sporede landemerker og fem fingertupper markert">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>hand_tracker.py — kamera 0</span></div>
+            <svg class="hand" viewBox="30 70 340 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="grp" id="hand"></g></svg>
+            <div class="hud r" aria-hidden="true"><span class="live">Sporer</span><b>5 fingre</b>Gest: åpen hånd</div>
+            <div class="hud l" aria-hidden="true">Landemerker<b>21 / 21</b>MediaPipe · OpenCV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b>4 år</b><span>informatikk ved UiO</span></div>
+      <div class="stat rv d1"><b>9</b><span>prosjekter på GitHub</span></div>
+      <div class="stat rv d2"><b>10</b><span>sertifiseringer</span></div>
+      <div class="stat rv d2"><b>5</b><span>språk</span></div>
+    </div>
+  </div>
+
+  <!-- ARBEID -->
+  <section id="arbeid" class="alt">
+    <div class="wrap">
+      <div class="head rv">
+        <h2>Utvalgt arbeid.</h2>
+        <p class="sub">Fra Computer Vision til nettverk og mikrotjenester. Bygget for å lære, og for å virke.</p>
+      </div>
+
+      <div class="bento">
+        <a class="tile s6 dark rv" href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener">
+          <span class="go" aria-hidden="true">↗</span>
+          <span class="tag">Computer Vision · Python</span>
+          <h3>Fingerdeteksjon i sanntid.</h3>
+          <p>Sporer fingertupper fra webkamera med MediaPipe og OpenCV, og gjør antall fingre om til håndkontroller.</p>
+          <div class="art"><div class="gest" aria-hidden="true">
+            <div><b>5</b>Åpen hånd<span>→ Pause</span></div>
+            <div><b>2</b>To fingre<span>→ Neste</span></div>
+            <div><b>1</b>Pek<span>→ Velg</span></div>
+            <div><b>0</b>Knyttneve<span>→ Stopp</span></div>
+          </div></div>
+        </a>
+
+        <a class="tile s3 rv" href="https://bursdagstracker-auth.vercel.app" rel="noopener">
+          <span class="go" aria-hidden="true">↗</span>
+          <span class="tag">Live · Vercel</span>
+          <h3>Bursdagstracker.</h3>
+          <p>Glem aldri en bursdag igjen. Med innlogging og egen liste.</p>
+          <div class="art"><div class="ios" aria-hidden="true">
+            <div class="t">Kommende</div>
+            <div class="row"><span class="av" style="background:#ff9f0a">M</span><span class="n">Mamma<small>2. desember</small></span><span class="badge">om 4 dager</span></div>
+            <div class="row"><span class="av" style="background:#5e5ce6">A</span><span class="n">Ahmed<small>12. desember</small></span></div>
+            <div class="row last"><span class="av" style="background:#30d158">S</span><span class="n">Sara<small>29. desember</small></span></div>
+            <div class="note">Eksempeldata</div>
+          </div></div>
+        </a>
+
+        <a class="tile s3 rv d1" href="https://github.com/ShahiFtah/LLM---CHATBOT" rel="noopener">
+          <span class="go" aria-hidden="true">↗</span>
+          <span class="tag">AI · LLM</span>
+          <h3>Personlig chatbot.</h3>
+          <p>Kjører i nettleseren med OpenRouters gratis API. Null backend-kostnad.</p>
+          <div class="art"><div class="chat" aria-hidden="true">
+            <div class="b me">Forklar event-drevet arkitektur kort</div>
+            <div class="b ai">Tjenester sender hendelser i stedet for å kalle hverandre direkte. Da kan de skaleres og feile hver for seg.</div>
+            <div class="b me">Perfekt, takk!</div>
+            <div class="b ai"><span class="typing"><i></i><i></i><i></i></span></div>
+          </div></div>
+        </a>
+
+        <a class="tile s3 rv" href="https://github.com/ShahiFtah/UDP-Directory-Service-Client" rel="noopener">
+          <span class="go" aria-hidden="true">↗</span>
+          <span class="tag">Nettverk · C</span>
+          <h3>Pålitelig over UDP.</h3>
+          <p>Sender et katalogtre mellom klient og server, med ACK og ny sending ved tap.</p>
+          <div class="art">
+            <svg class="udp" viewBox="0 0 400 150" aria-hidden="true">
+              <line class="wire" x1="100" y1="75" x2="300" y2="75"/>
+              <rect class="node" x="8" y="45" width="92" height="60" rx="16"/><text x="54" y="80" text-anchor="middle">Klient</text>
+              <rect class="node" x="300" y="45" width="92" height="60" rx="16"/><text x="346" y="80" text-anchor="middle">Server</text>
+              <g class="pkt"><rect x="104" y="52" width="36" height="20" rx="6" fill="#0a84ff"/><text x="122" y="66" text-anchor="middle" style="fill:#fff;font-size:11px">#42</text></g>
+              <g class="ack"><rect x="260" y="80" width="36" height="20" rx="6" fill="#30d158"/><text x="278" y="94" text-anchor="middle" style="fill:#fff;font-size:11px">ACK</text></g>
+            </svg>
+          </div>
+        </a>
+
+        <a class="tile s3 rv d1" href="https://github.com/ShahiFtah/Labyrint" rel="noopener">
+          <span class="go" aria-hidden="true">↗</span>
+          <span class="tag">Algoritmer · Java</span>
+          <h3>Labyrint-løser.</h3>
+          <p>Rekursiv løser som finner alle utganger, også i sykliske labyrinter.</p>
+          <div class="art"><svg class="maze" id="maze" viewBox="0 0 260 260" aria-hidden="true"></svg></div>
+        </a>
+
+        <a class="tile s6 dark rv" href="https://github.com/ShahiFtah/Blue-Zone-participant---Event-Driven-Microservices-Workshop" rel="noopener">
+          <span class="go" aria-hidden="true">↗</span>
+          <span class="tag">Arkitektur · TypeScript</span>
+          <h3>Event-drevne mikrotjenester.</h3>
+          <p>Tjenester som snakker sammen gjennom hendelser. Fra Telenors Blå sone-workshop.</p>
+          <div class="art"><svg class="ev" id="ev" aria-hidden="true"></svg></div>
+        </a>
+
+        <a class="tile s2 mini rv" href="https://github.com/ShahiFtah/Legesystem" rel="noopener">
+          <span class="ico" style="background:#ff375f" aria-hidden="true">Rx</span>
+          <h3>Legesystem</h3><p>Legemidler, resepter og leger. Java og OOP.</p>
+        </a>
+        <a class="tile s2 mini rv d1" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener">
+          <span class="ico" style="background:#ff9f0a" aria-hidden="true">kW</span>
+          <h3>Sunify</h3><p>App for solcelleanlegg, skrevet i Kotlin.</p>
+        </a>
+        <a class="tile s2 mini rv d2" href="https://github.com/ShahiFtah/emoji-frenzy" rel="noopener">
+          <span class="ico" style="background:#5e5ce6" aria-hidden="true">1s</span>
+          <h3>Emoji Frenzy</h3><p>Raskt reaksjonsspill for spillkvelden.</p>
+        </a>
+      </div>
+
+      <p style="text-align:center;margin:44px 0 0" class="rv"><a class="more" href="https://github.com/ShahiFtah?tab=repositories" rel="noopener">Se alle repoer på GitHub</a></p>
+    </div>
+  </section>
+
+  <!-- OM -->
+  <section class="statement" id="om">
+    <div class="wrap">
+      <p class="big" id="words">Gründer allerede på ungdomsskolen. Gruppelærer for nye informatikkstudenter ved UiO. Sist bedriftsrådgiver i DNB. Jeg trives der *teknologi *møter *mennesker og *marked.</p>
+      <p class="by">— Shahi Ftah, Oslo</p>
+    </div>
+  </section>
+
+  <!-- ERFARING -->
+  <section id="erfaring" class="alt">
+    <div class="wrap">
+      <div class="head rv"><h2>Reisen så langt.</h2><p class="sub">Utdanning, jobb og gründerskap.</p></div>
+      <div class="two">
+        <div class="panel rv">
+          <h3>Erfaring</h3>
+          <ul class="list">
+            <li><div><b>Bedriftsrådgiver</b><span>DNB · Bedriftsmarked, sommerjobb</span></div><div class="yr">2026</div></li>
+            <li><div><b>Gruppelærer &amp; retter, IN1020</b><span>Universitetet i Oslo</span></div><div class="yr">2023–2025</div></li>
+            <li><div><b>Medarbeider, deltid</b><span>KIWI Rakkestad</span></div><div class="yr">2023–nå</div></li>
+            <li><div><b>Sesongarbeider</b><span>Erik Hauge Transport · Nortura</span></div><div class="yr">2019–2025</div></li>
+            <li><div><b>Gründer &amp; sekretær</b><span>Røyksuger EB · Ungt Entreprenørskap</span></div><div class="yr">2017–2018</div></li>
+          </ul>
+        </div>
+        <div class="panel rv d1">
+          <h3>Utdanning</h3>
+          <ul class="list">
+            <li><div><b>Master, Entreprenørskap &amp; innovasjon</b><span>Universitetet i Oslo</span></div><div class="yr"><span class="now">Nå</span></div></li>
+            <li><div><b>Bachelor, Informatikk (PROSA)</b><span>Universitetet i Oslo</span></div><div class="yr">2022–2026</div></li>
+            <li><div><b>Studiespesialisering, realfag</b><span>Mysen VGS</span></div><div class="yr">2019–2022</div></li>
+          </ul>
+        </div>
+        <div class="panel full rv">
+          <h3>Verktøykassa</h3>
+          <div class="grp"><div class="lab">Programmering</div><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">Kotlin</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">Scheme</span><span class="chip">HTML/CSS</span></div></div>
+          <div class="grp"><div class="lab">Verktøy og metode</div><div class="chips"><span class="chip">Git/GitHub</span><span class="chip">Linux</span><span class="chip">Android Studio</span><span class="chip">Figma</span><span class="chip">Bruno</span><span class="chip">Agile/Scrum</span><span class="chip">CI/CD</span><span class="chip">TDD</span><span class="chip">IT-sikkerhet</span></div></div>
+          <div class="grp"><div class="lab">Språk</div><div class="chips"><span class="chip">Norsk · morsmål</span><span class="chip">Engelsk · flytende</span><span class="chip">Kurdisk · flytende</span><span class="chip">Arabisk · middels</span><span class="chip">Spansk · grunnleggende</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERTIFIKATER -->
+  <section id="sertifikater">
+    <div class="wrap">
+      <div class="head rv"><h2>Ti sertifiseringer.</h2><p class="sub">Fra AI og analyse til IKT-sikkerhet. <a class="more" href="https://www.credly.com/users/shahi-ftah" rel="noopener">Se på Credly</a></p></div>
+      <div class="rail" id="rail" tabindex="0" role="region" aria-label="Sertifiseringer"></div>
+      <div class="railnav"><button class="rbtn" id="prev" type="button" aria-label="Forrige">‹</button><button class="rbtn" id="next" type="button" aria-label="Neste">›</button></div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <h2 class="rv">La oss lage noe<br>sammen.</h2>
+      <p class="sub rv d1">Jobb, prosjekt eller en god idé. Jeg svarer raskt.</p>
+      <div class="ctas rv d2">
+        <a class="pill" href="mailto:shahi55@outlook.com">Send e-post</a>
+        <a class="more" href="https://www.linkedin.com/in/shahiftah/" rel="noopener">LinkedIn</a>
+      </div>
+      <span class="mail rv d2">shahi55@outlook.com</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Shahi Ayad Ftah · Oslo, Norge</span>
+    <span><a href="https://github.com/ShahiFtah" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/shahiftah/" rel="noopener">LinkedIn</a> · <a href="https://www.credly.com/users/shahi-ftah" rel="noopener">Credly</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  const txt = (attrs, s, parent) => { const t = el('text', attrs, parent); t.textContent = s; return t; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Hånd med 21 landemerker ---- */
+  const P = [[200,372],[160,346],[124,312],[100,276],[80,244],[164,248],[154,190],[149,152],[145,118],[200,238],[200,172],[200,130],[200,92],[236,246],[243,188],[247,152],[251,122],[268,264],[283,220],[291,192],[298,166]];
+  const E = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  const hand = document.getElementById('hand');
+  E.forEach(([a,b]) => el('line',{class:'bone',x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]},hand));
+  P.forEach((p,i) => {
+    const tip = [4,8,12,16,20].includes(i);
+    if (tip) { const r = el('circle',{class:'ring',cx:p[0],cy:p[1],r:9},hand); r.style.animationDelay = (i/20*1.2)+'s'; }
+    el('circle',{class: tip ? 'tip' : 'pt', cx:p[0], cy:p[1], r: tip ? 6 : 3.6}, hand);
+  });
+
+
+  /* ---- Event-buss (liggende på brede skjermer, stående på mobil) ---- */
+  const ev = document.getElementById('ev');
+  const names = ['Ordre','Lager','Betaling','Varsel'];
+  let sp = null, vertical = null, busLen = 860;
+  const drawEv = () => {
+    const v = ev.clientWidth < 560;
+    if (v === vertical) return; vertical = v; ev.innerHTML = '';
+    if (!v) {
+      ev.setAttribute('viewBox','0 0 900 210');
+      el('line',{class:'bus',x1:20,y1:105,x2:880,y2:105},ev);
+      names.forEach((n,i) => { const x = 150 + i*200, y = i % 2 ? 178 : 32;
+        el('line',{class:'lnk',x1:x,y1:y < 105 ? y+24 : y-24,x2:x,y2:105},ev);
+        el('rect',{class:'svc',x:x-66,y:y-24,width:132,height:48,rx:15},ev);
+        txt({x,y:y+5,'text-anchor':'middle'}, n, ev); });
+      sp = el('circle',{class:'spark',cx:20,cy:105,r:7},ev); busLen = 860;
+    } else {
+      ev.setAttribute('viewBox','0 0 320 300');
+      el('line',{class:'bus',x1:160,y1:10,x2:160,y2:290},ev);
+      names.forEach((n,i) => { const y = 45 + i*70, x = i % 2 ? 250 : 70;
+        el('line',{class:'lnk',x1:i % 2 ? x-52 : x+52,y1:y,x2:160,y2:y},ev);
+        el('rect',{class:'svc',x:x-52,y:y-21,width:104,height:42,rx:14},ev);
+        txt({x,y:y+5,'text-anchor':'middle'}, n, ev); });
+      sp = el('circle',{class:'spark',cx:160,cy:10,r:6},ev); busLen = 280;
+    }
+  };
+  const evRO = new ResizeObserver(drawEv); evRO.observe(ev); drawEv();
+  if (!reduce) { let t0 = null; const run = ts => { if (t0 === null) t0 = ts; const k = ((ts - t0) / 3600) % 1;
+    if (vertical) sp.setAttribute('cy', 10 + k*busLen); else sp.setAttribute('cx', 20 + k*busLen); requestAnimationFrame(run); }; requestAnimationFrame(run); }
+
+  /* ---- Labyrint (seedet DFS) + løsning ---- */
+  const N = 10, S = 24, O = 10, mz = document.getElementById('maze');
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const walls = Array.from({length:N*N}, () => [1,1,1,1]); // N E S W
+  const seen = new Array(N*N).fill(false), parent = new Array(N*N).fill(-1);
+  const stack = [0]; seen[0] = true;
+  const D = [[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];
+  while (stack.length) {
+    const c = stack[stack.length-1], cx = c % N, cy = (c / N) | 0;
+    const opts = D.filter(([dx,dy]) => { const x = cx+dx, y = cy+dy; return x>=0 && y>=0 && x<N && y<N && !seen[y*N+x]; });
+    if (!opts.length) { stack.pop(); continue; }
+    const [dx,dy,w,ow] = opts[(rnd()*opts.length)|0], nx = (cy+dy)*N + cx+dx;
+    walls[c][w] = 0; walls[nx][ow] = 0; seen[nx] = true; parent[nx] = c; stack.push(nx);
+  }
+  let d = '';
+  for (let i = 0; i < N*N; i++) {
+    const x = O + (i % N)*S, y = O + ((i / N)|0)*S, [n,e,s,w] = walls[i];
+    if (n && i !== 0) d += `M${x} ${y}h${S}`;
+    if (w) d += `M${x} ${y}v${S}`;
+    if (e) d += `M${x+S} ${y}v${S}`;
+    if (s && i !== N*N-1) d += `M${x} ${y+S}h${S}`;
+  }
+  el('path',{class:'w',d,fill:'none'},mz);
+  const route = []; for (let c = N*N-1; c !== -1; c = parent[c]) route.push(c);
+  const pd = route.reverse().map((c,i) => `${i?'L':'M'}${O+(c%N)*S+S/2} ${O+((c/N)|0)*S+S/2}`).join('');
+  const sol = el('path',{class:'sol',d:pd},mz);
+  sol.style.setProperty('--len', Math.ceil(sol.getTotalLength()) + 2);
+
+  /* ---- Sertifikater ---- */
+  const certs = [['University of Helsinki · NTNU','Elements of AI'],['Telenor','Blå sone'],['DHIS2 · UiO','Introduction to DHIS2'],['IBM SkillsBuild','Agile Explorer'],['IBM SkillsBuild','Artificial Intelligence Fundamentals'],['IBM SkillsBuild','Working in a Digital World'],['Google Digital Garage','Fundamentals of Digital Marketing'],['Google Analytics Academy','Google Analytics for Beginners'],['Google Analytics Academy','Getting Started With Google Analytics 360'],['NSM','Grunnprinsipper for IKT-sikkerhet']];
+  const rail = document.getElementById('rail');
+  rail.innerHTML = certs.map(([o,t]) => `<article class="cert"><span class="org">${o}</span><h4>${t}</h4><span class="ok">✓ Fullført</span></article>`).join('');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const step = () => (rail.querySelector('.cert').offsetWidth + 16) * (innerWidth < 700 ? 1 : 2);
+  const upd = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; };
+  prev.addEventListener('click', () => rail.scrollBy({left:-step(), behavior: reduce ? 'auto' : 'smooth'}));
+  next.addEventListener('click', () => rail.scrollBy({left: step(), behavior: reduce ? 'auto' : 'smooth'}));
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
+  rail.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); upd();
+
+  /* ---- Ord som lyser opp ---- */
+  const wp = document.getElementById('words');
+  wp.innerHTML = wp.textContent.trim().split(/\s+/).map(w => w.startsWith('*') ? `<span class="w hl">${w.slice(1)}</span>` : `<span class="w">${w}</span>`).join(' ');
+  const words = [...wp.querySelectorAll('.w')];
+
+  /* ---- Innfasing ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px', threshold:.05});
+  document.querySelectorAll('.rv').forEach(n => io.observe(n));
+
+  /* ---- Scroll: meny, hero-skjerm, ord, aktiv lenke ---- */
+  const nav = document.getElementById('nav'), device = document.getElementById('device');
+  const links = [...document.querySelectorAll('.nav ul a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const vh = innerHeight;
+    nav.classList.toggle('scrolled', scrollY > 8);
+    const r = wp.getBoundingClientRect();
+    const k = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .3)));
+    const lit = Math.round(k * words.length);
+    words.forEach((w,i) => w.classList.toggle('lit', i < lit));
+    let cur = -1; secs.forEach((s,i) => { if (s && s.getBoundingClientRect().top < vh * .4) cur = i; });
+    links.forEach((a,i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', onScroll);
+  onScroll();
+  setTimeout(() => device.classList.add('flat'), reduce ? 0 : 450);
+}
+</script>
+</body>
+</html>
