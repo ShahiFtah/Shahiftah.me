@@ -29,14 +29,15 @@
 /*
   Nytt design hvert døgn (norsk tid). Alle besøkende ser samme design samme dag.
   Rekkefølgen går i ring: T-bane → Byggetegning → System-boot → T-bane …
-  Forhåndsvis et bestemt design med ?design=tbane | tegning | boot | signal
+  Forhåndsvis et bestemt design med ?design=tbane | tegning | boot | signal | ro
 */
 (function () {
   var DESIGNS = {
     tbane:   'shahiftah-tbanelinja.html',
     tegning: 'shahiftah-byggetegning.html',
     boot:    'shahiftah-systemboot.html',
-    signal:  'shahiftah-signal.html'
+    signal:  'shahiftah-signal.html',
+    ro:      'shahiftah-ro.html'
   };
   var ORDER = ['tbane', 'tegning', 'boot'];
 

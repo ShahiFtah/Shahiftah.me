@@ -8,8 +8,9 @@ Personlig portefølje med **tre designkonsepter som bytter automatisk hver dag**
 | 📐 Byggetegningen | Siden som et teknisk tegningssett, godkjent med stempel |
 | 💻 System-boot | Et operativsystem som starter opp og laster moduler |
 | 🟠 Signal | Rolig og ryddig, med håndsporing som signatur: oransje sporingspunkter, live søker i hero (kun via `?design=signal`) |
+| ⚪ Ro | Nedskalert Signal i Lea Ho-ånd: tekst først, kun håndsporingen beveger seg (kun via `?design=ro`) |
 
-**Forhåndsvis:** [tbane](https://shahiftah.me/?design=tbane) · [tegning](https://shahiftah.me/?design=tegning) · [boot](https://shahiftah.me/?design=boot) · [signal](https://shahiftah.me/?design=signal)
+**Forhåndsvis:** [tbane](https://shahiftah.me/?design=tbane) · [tegning](https://shahiftah.me/?design=tegning) · [boot](https://shahiftah.me/?design=boot) · [signal](https://shahiftah.me/?design=signal) · [ro](https://shahiftah.me/?design=ro)
 
 **Teknisk**
 - Ren HTML/CSS/JS, ingen byggesteg – hostet på GitHub Pages
@@ -27,4 +28,5 @@ Personlig portefølje med **tre designkonsepter som bytter automatisk hver dag**
 - shahiftah-byggetegning.html
 - shahiftah-systemboot.html
 - shahiftah-signal.html
+- shahiftah-ro.html
 - hele mappen vendor/ med de tre .js-filene

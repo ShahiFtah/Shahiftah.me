@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<meta name="author" content="Shahi Ayad Ftah">
+<meta name="description" content="Shahi Ftah — informatiker fra UiO og masterstudent i entreprenørskap og innovasjonsledelse. Backend, sikkerhet og ting folk trenger.">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://shahiftah.me">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/Image.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahiftah.me">
+<meta property="og:title" content="Shahi Ftah — Masterstudent i entreprenørskap, innovasjon & IT">
+<meta property="og:description" content="Masterstudent ved UiO med bakgrunn i informatikk, programmering og systemarkitektur.">
+<meta property="og:image" content="https://shahiftah.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Shahi Ftah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   Rolig og selvsikker. Innholdet bærer siden; ett øyeblikk får lov å bevege seg.
+  IDEA    «Signal», nedskalert: sporingspunktet fra fingerdeteksjonen som eneste pynt.
+  PICTURE Kamerasøkeren i hero — hånden med 21 landemerker. Resten er stille tekst.
+  COLOUR  Hvit/blekk, signaloransje #ff5b14 kun på det som er aktivt nå.
+  TYPE    Space Grotesk titler, Inter tekst, DM Mono årstall og teknologier.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:#fafaf8; --ink:#111110; --mute:#6b6b66; --hair:rgba(17,17,16,.1);
+  --sig:#ff5b14; --sig-ink:#c2410c;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d0c;--ink:#f0f0eb;--mute:#9e9e97;--hair:rgba(255,255,255,.1);--sig-ink:#ff7a3d}}
+:root[data-theme=dark]{--bg:#0d0d0c;--ink:#f0f0eb;--mute:#9e9e97;--hair:rgba(255,255,255,.1);--sig-ink:#ff7a3d;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:4px}
+::selection{background:var(--sig);color:#111}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px 12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.mute{color:var(--mute)}
+.mono{font-family:var(--mono);font-size:13px}
+.link{border-bottom:1px solid var(--hair);transition:border-color .2s,color .2s}
+.link:hover{border-color:var(--sig);color:var(--sig-ink)}
+
+/* Topp */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0}
+.brand{display:flex;align-items:center;gap:9px;font:700 16px/1 var(--display);letter-spacing:-.02em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sig);flex:none}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{color:var(--mute);transition:color .2s}.top nav a:hover{color:var(--ink)}
+
+/* Intro */
+.intro{padding:72px 0 0;max-width:640px}
+h1{font:700 clamp(34px,5.2vw,56px)/1.06 var(--display);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.intro p{font-size:18px;color:var(--mute);margin:20px 0 0;max-width:52ch}
+.intro .links{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;font-size:15px}
+.now{display:inline-flex;align-items:center;gap:9px;margin-top:34px;font-size:14px}
+
+/* Søker – det ene øyeblikket */
+.finder{position:relative;margin-top:56px;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#0b0c0a;
+        background-image:radial-gradient(70% 90% at 68% 30%,rgba(255,91,20,.14),transparent 60%)}
+.finder::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.finder svg{position:absolute;inset:0;width:100%;height:100%}
+.hand .bone{stroke:rgba(240,240,235,.45);stroke-width:2;stroke-linecap:round}
+.hand .pt{fill:#f0f0eb}.hand .tip{fill:#ff5b14}
+.hand .halo{fill:none;stroke:#ff5b14;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:halo 2.6s ease-out infinite}
+@keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.3);opacity:0}}
+.hand .lab{font:400 10px var(--mono);fill:rgba(240,240,235,.6)}
+.cap{position:absolute;left:22px;bottom:18px;font:400 12px var(--mono);color:rgba(240,240,235,.65)}
+.cap a{color:#f0f0eb;border-bottom:1px solid rgba(255,255,255,.25)}.cap a:hover{border-color:#ff5b14}
+.cap2{position:absolute;right:22px;top:18px;font:400 12px var(--mono);color:#ff5b14}
+
+/* Seksjoner */
+section{padding-top:110px}
+h2{font:500 14px/1 var(--font);color:var(--mute);margin:0 0 22px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.rows a,.rows li.r{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,190px) 20px;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair)}
+.rows a:hover .ar{color:var(--sig-ink);transform:translate(2px,-2px)}
+.rows .n{font-weight:600;display:flex;align-items:center;gap:8px}
+.rows .tech{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.ar{color:var(--mute);transition:transform .25s,color .2s}
+.live{font:400 11px var(--mono);color:var(--sig-ink)}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.cv b{font-weight:600;display:flex;align-items:center;gap:8px}
+.cv span.s{display:block;color:var(--mute);font-size:15px}
+.cv .y{font-family:var(--mono);font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.cv li.on .y{color:var(--sig-ink)}
+
+.about{font-size:clamp(19px,2.1vw,22px);line-height:1.5;max-width:40ch;margin:0}
+.kit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 24px;margin:0;font-size:15px}
+.kit dt{color:var(--mute)}.kit dd{margin:0}
+
+.certs{columns:2;column-gap:56px;list-style:none;margin:0;padding:0;font-size:15px}
+.certs li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--hair)}
+.certs li span{color:var(--mute)}
+
+/* Kontakt */
+.contact{padding:130px 0 0}
+.contact p{margin:0 0 14px;color:var(--mute)}
+.big{display:inline-flex;align-items:center;gap:14px;max-width:100%;overflow-wrap:anywhere;font:700 clamp(24px,7vw,58px)/1.05 var(--display);letter-spacing:-.04em;border-bottom:3px solid var(--hair);padding-bottom:6px;transition:border-color .25s}
+.big:hover{border-color:var(--sig)}
+.big::after{content:"→";font-weight:500;transition:transform .3s}
+.big:hover::after{transform:translateX(6px)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:110px;padding:22px 0 36px;border-top:1px solid var(--hair);font-size:14px;color:var(--mute)}
+footer a:hover{color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+  .top nav{gap:16px}
+  .intro{padding-top:40px}
+  .finder{aspect-ratio:4/4.4;margin-top:40px}
+  .cap .long{display:none}
+  section{padding-top:80px}
+  .rows a,.rows li.r{grid-template-columns:minmax(0,1fr) 20px;gap:2px 12px}
+  .rows .d{grid-column:1;grid-row:2;color:var(--mute);font-size:15px}
+  .rows .tech{grid-column:1;grid-row:3}
+  .rows .ar{grid-column:2;grid-row:1}
+  .cols{grid-template-columns:minmax(0,1fr);gap:64px}
+  .certs{columns:1}
+  .kit{grid-template-columns:minmax(0,1fr);gap:2px}.kit dd{margin-bottom:12px}
+  .contact{padding-top:90px}
+  footer{margin-top:80px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><span class="dot" aria-hidden="true"></span>Shahi Ftah</span>
+    <nav aria-label="Lenker">
+      <a href="https://github.com/ShahiFtah" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/shahiftah/" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:shahi55@outlook.com">E-post ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <h1>Jeg bygger systemer folk faktisk trenger.</h1>
+      <p>Informatiker fra UiO, nå master i entreprenørskap og innovasjon. Backend, sikkerhet, og forretningen rundt koden.</p>
+      <p class="now"><span class="dot" aria-hidden="true"></span><span style="color:var(--ink)">Nå:</span> Master ved UiO, høst 2026</p>
+    </div>
+
+    <div class="finder" id="finder" role="img" aria-label="Fingerdeteksjon: en hånd med 21 sporede landemerker">
+      <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" id="fsvg"><g class="hand" id="hand"></g></svg>
+      <span class="cap2" aria-hidden="true">● sporer · 5 fingre</span>
+      <span class="cap">Fingerdeteksjon<span class="long"> · Python, MediaPipe, OpenCV</span> · <a href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener">Se koden ↗</a></span>
+    </div>
+
+    <section aria-labelledby="p">
+      <h2 id="p">Prosjekter</h2>
+      <ul class="rows">
+        <li><a href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener"><span class="n">Fingerdeteksjon</span><span class="d">Sporer fingertupper fra webkamera og gjør dem om til håndkontroller.</span><span class="tech">Python · OpenCV</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://bursdagstracker-auth.vercel.app" rel="noopener"><span class="n">Bursdagstracker <span class="live">live</span></span><span class="d">Holder oversikt over bursdager, med innlogging.</span><span class="tech">JavaScript · Vercel</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ShahiFtah/LLM---CHATBOT" rel="noopener"><span class="n">AI-chatbot</span><span class="d">Kjører i nettleseren med OpenRouters gratis API, uten backend.</span><span class="tech">JavaScript · LLM</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ShahiFtah/UDP-Directory-Service-Client" rel="noopener"><span class="n">UDP Directory Service</span><span class="d">Katalogtre over UDP, med ACK for pålitelig levering.</span><span class="tech">C · Nettverk</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ShahiFtah/Blue-Zone-participant---Event-Driven-Microservices-Workshop" rel="noopener"><span class="n">Event-drevne tjenester</span><span class="d">Mikrotjenester som snakker via hendelser. Telenor Blå sone.</span><span class="tech">TypeScript</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ShahiFtah/Labyrint" rel="noopener"><span class="n">Labyrint-løser</span><span class="d">Finner alle utganger, også i sykliske labyrinter.</span><span class="tech">Java · Rekursjon</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ShahiFtah?tab=repositories" rel="noopener"><span class="n mute">Flere på GitHub</span><span class="d mute">Legesystem, Sunify, Emoji Frenzy og andre.</span><span class="tech"></span><span class="ar" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="o">
+      <div class="cols">
+        <div>
+          <h2 id="o">Om meg</h2>
+          <p class="about">Gründer allerede på ungdomsskolen, gruppelærer for nye informatikkstudenter ved UiO, og sist bedriftsrådgiver i DNB. Jeg trives der teknologi møter mennesker og marked.</p>
+        </div>
+        <div>
+          <h2>Verktøy</h2>
+          <dl class="kit">
+            <dt>Kode</dt><dd>Python, Java, C, Kotlin, TypeScript, SQL</dd>
+            <dt>Verktøy</dt><dd>Git, Linux, Android Studio, Figma</dd>
+            <dt>Metode</dt><dd>Agile/Scrum, CI/CD, TDD, IT-sikkerhet</dd>
+            <dt>Språk</dt><dd>Norsk, engelsk, kurdisk, arabisk, spansk</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="cols">
+        <div>
+          <h2>Erfaring</h2>
+          <ul class="cv">
+            <li class="on"><div><b>Bedriftsrådgiver</b><span class="s">DNB · sommerjobb</span></div><span class="y">2026</span></li>
+            <li><div><b>Gruppelærer, IN1020</b><span class="s">Universitetet i Oslo</span></div><span class="y">2023–25</span></li>
+            <li><div><b>Medarbeider, deltid</b><span class="s">KIWI Rakkestad</span></div><span class="y">2023–nå</span></li>
+            <li><div><b>Sesongarbeider</b><span class="s">Erik Hauge Transport · Nortura</span></div><span class="y">2019–25</span></li>
+            <li><div><b>Gründer og sekretær</b><span class="s">Røyksuger EB · Ungt Entreprenørskap</span></div><span class="y">2017–18</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Utdanning</h2>
+          <ul class="cv">
+            <li class="on"><div><b>Master, Entreprenørskap og innovasjon</b><span class="s">Universitetet i Oslo</span></div><span class="y">nå</span></li>
+            <li><div><b>Bachelor, Informatikk (PROSA)</b><span class="s">Universitetet i Oslo</span></div><span class="y">2022–26</span></li>
+            <li><div><b>Realfag</b><span class="s">Mysen VGS</span></div><span class="y">2019–22</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="s">
+      <h2 id="s">Sertifiseringer · <a class="link" href="https://www.credly.com/users/shahi-ftah" rel="noopener" style="color:var(--ink)">Credly ↗</a></h2>
+      <ul class="certs">
+        <li>Elements of AI <span>· Helsinki / NTNU</span></li>
+        <li>Blå sone <span>· Telenor</span></li>
+        <li>Introduction to DHIS2 <span>· UiO</span></li>
+        <li>Agile Explorer <span>· IBM</span></li>
+        <li>AI Fundamentals <span>· IBM</span></li>
+        <li>Working in a Digital World <span>· IBM</span></li>
+        <li>Fundamentals of Digital Marketing <span>· Google</span></li>
+        <li>Google Analytics for Beginners <span>· Google</span></li>
+        <li>Google Analytics 360 <span>· Google</span></li>
+        <li>Grunnprinsipper for IKT-sikkerhet <span>· NSM</span></li>
+      </ul>
+    </section>
+
+    <section class="contact" aria-label="Kontakt">
+      <p>Har du en jobb, et prosjekt eller en idé?</p>
+      <a class="big" href="mailto:shahi55@outlook.com">shahi55@outlook.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Shahi Ayad Ftah · Oslo</span>
+    <span><a href="https://github.com/ShahiFtah" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/shahiftah/" rel="noopener">LinkedIn</a> · <a href="https://www.credly.com/users/shahi-ftah" rel="noopener">Credly</a></span>
+  </footer>
+</div>
+
+<script>
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const BASE = [[0,0],[-40,-26],[-76,-60],[-100,-96],[-120,-128],[-36,-124],[-46,-182],[-51,-220],[-55,-254],[0,-134],[0,-200],[0,-242],[0,-280],[36,-126],[43,-184],[47,-220],[51,-250],[68,-108],[83,-152],[91,-180],[98,-206]];
+  const E = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  const TIPS = [4,8,12,16,20];
+  const g = document.getElementById('hand'), svg = document.getElementById('fsvg'), finder = document.getElementById('finder');
+  const bones = E.map(() => el('line',{class:'bone'},g));
+  const halos = TIPS.map((_,i) => { const c = el('circle',{class:'halo',r:10},g); c.style.animationDelay = (i*.3)+'s'; return c; });
+  const pts = BASE.map((_,i) => el('circle',{class: TIPS.includes(i) ? 'tip' : 'pt', r: TIPS.includes(i) ? 6 : 3.4},g));
+  const labs = TIPS.map(() => el('text',{class:'lab'},g));
+  let W = 800, H = 400, O = [400,370], S = 1.08, showLabs = true;
+  const layout = () => {
+    const r = finder.getBoundingClientRect(), portrait = r.height > r.width * .9;
+    [W,H,O,S] = portrait ? [400,440,[200,400],1.0] : [800,400,[400,370],1.08];
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); showLabs = r.width >= 520;
+  };
+  let tx = 0, ty = 0, cx = 0, cy = 0, t = 0;
+  const render = () => {
+    const a = cx * .16 + Math.sin(t/1500) * .025, lift = cy * 12 + Math.sin(t/1200) * 3, c = Math.cos(a), s = Math.sin(a);
+    const P = BASE.map(([x,y]) => [O[0] + (x*c - y*s)*S, O[1] + lift + (x*s + y*c)*S]);
+    E.forEach(([p,q],i) => { const l = bones[i]; l.setAttribute('x1',P[p][0]); l.setAttribute('y1',P[p][1]); l.setAttribute('x2',P[q][0]); l.setAttribute('y2',P[q][1]); });
+    P.forEach((p,i) => { pts[i].setAttribute('cx',p[0]); pts[i].setAttribute('cy',p[1]); });
+    TIPS.forEach((k,i) => { const p = P[k]; halos[i].setAttribute('cx',p[0]); halos[i].setAttribute('cy',p[1]);
+      const lb = labs[i]; lb.style.display = showLabs ? '' : 'none';
+      lb.setAttribute('x', p[0] + (i < 2 ? -14 : 14)); lb.setAttribute('y', p[1] - 12); lb.setAttribute('text-anchor', i < 2 ? 'end' : 'start');
+      lb.textContent = `${(p[0]/W).toFixed(2)}, ${(p[1]/H).toFixed(2)}`; });
+  };
+  layout(); render();
+  const ro = new ResizeObserver(() => { layout(); render(); }); ro.observe(finder);
+  if (fine && !reduce) finder.addEventListener('pointermove', e => { const r = finder.getBoundingClientRect(); tx = (e.clientX - r.left)/r.width - .5; ty = (e.clientY - r.top)/r.height - .5; });
+  finder.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  if (!reduce) { const loop = ts => { t = ts; cx += (tx - cx) * .08; cy += (ty - cy) * .08; render(); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>
