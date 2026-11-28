@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<meta name="author" content="Shahi Ayad Ftah">
+<meta name="description" content="Shahi Ftah — informatiker fra UiO og masterstudent i entreprenørskap og innovasjonsledelse. Backend, sikkerhet og ting folk trenger.">
+<link rel="canonical" href="https://shahiftah.me">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/Image.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahiftah.me">
+<meta property="og:title" content="Shahi Ftah — Masterstudent i entreprenørskap, innovasjon & IT">
+<meta property="og:description" content="Masterstudent ved UiO med bakgrunn i informatikk, programmering og systemarkitektur.">
+<meta property="og:image" content="https://shahiftah.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Shahi Ftah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1a1a; --muted:#8c8c8c; --line:#ececec;
+    --accent:#2440b3; --panel:#f5f5f4;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --serif:'Instrument Serif',Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#111110;--fg:#ededec;--muted:#7d7d7a;--line:#262624;--accent:#8aa2ff;--panel:#1b1b1a}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.6 var(--sans);
+       -webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+  a{color:inherit;text-decoration:none}
+  a:hover{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:6px 10px;z-index:9}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header.top{position:sticky;top:0;z-index:5;pointer-events:none}
+  header.top a{pointer-events:auto}
+  header.top .wrap{display:flex;justify-content:flex-end;gap:22px;padding-top:18px;padding-bottom:14px;font-size:13px;color:var(--muted)}
+  header.top a{color:var(--fg)}
+
+  .intro{max-width:470px;margin-top:-34px}
+  .intro p{margin:0}
+  .name{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--fg)}
+  .muted{color:var(--muted)}
+  .bracket{color:var(--muted);font-size:13px}
+  .bracket:hover{color:var(--accent)}
+  .now{margin-top:48px;font-size:13px;color:var(--accent);display:flex;align-items:center;gap:8px}
+  .now::before{content:"";width:8px;height:8px;background:var(--accent);display:inline-block}
+
+  section{margin-top:140px}
+  .label{font-family:var(--serif);font-style:italic;font-size:16px;margin:0 0 18px}
+
+  /* Prosjekter */
+  .proj-head{margin-bottom:18px}
+  .proj-head h2{font:500 14px/1.5 var(--sans);margin:0}
+  .proj-head p{margin:0;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid .wide{grid-column:1/-1}
+  .card{display:block}
+  .panel{position:relative;border-radius:6px;background:var(--panel);aspect-ratio:4/3.2;overflow:hidden;
+         display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .wide .panel{aspect-ratio:16/7.2}
+  .card:hover .panel{transform:scale(.992)}
+  .card:hover .win{transform:translateY(-6px)}
+  .win{width:min(72%,520px);background:var(--bg);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 40px rgba(0,0,0,.08);
+       font:400 11.5px/1.75 var(--mono);color:var(--fg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .win .bar{display:flex;gap:5px;padding:9px 12px;border-bottom:1px solid var(--line)}
+  .win .bar i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .win .bar span{margin-left:auto;color:var(--muted);font-size:10.5px}
+  .win pre{margin:0;padding:14px 16px 18px;white-space:pre-wrap;overflow:hidden}
+  .win .c{color:var(--muted)} .win .k{color:var(--accent)}
+  .meta{margin-top:14px}
+  .meta h3{font:500 14px/1.5 var(--sans);margin:0}
+  .meta p{margin:2px 0 0;color:var(--muted);max-width:52ch}
+  .t-a{background:#eef0f7}.t-b{background:#f2ede3}.t-c{background:#e9f0ea}.t-d{background:#f1eaee}.t-e{background:#ecebe8}
+  @media (prefers-color-scheme:dark){.t-a,.t-b,.t-c,.t-d,.t-e{background:var(--panel)}}
+
+  /* Flere prosjekter */
+  .list{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:220px 1fr auto;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row .muted{font-size:13px}
+  .row:hover .arrow{color:var(--accent)}
+
+  /* Erfaring / utdanning */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .entries{list-style:none;margin:0;padding:0}
+  .entries li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .entries li:first-child{border-top:1px solid var(--line)}
+  .entries .sub{display:block;color:var(--muted)}
+  .entries .yr{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .skills dl{margin:0;display:grid;grid-template-columns:140px 1fr;row-gap:10px;column-gap:24px}
+  .skills dt{color:var(--muted)} .skills dd{margin:0}
+
+  footer{margin-top:160px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);
+         display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .big-contact{font-family:var(--serif);font-style:italic;font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 10px;color:var(--fg)}
+  .big-contact a:hover{color:var(--accent)}
+
+  /* Inn-animasjon */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.panel,.win{transition:none}}
+
+  @media (max-width:760px){
+    .intro{margin-top:24px}
+    .grid,.cols{grid-template-columns:1fr}
+    .wide .panel,.panel{aspect-ratio:4/3.4}
+    .win{width:84%}
+    .row{grid-template-columns:1fr auto}.row .muted.desc{grid-column:1/-1;order:3}
+    section{margin-top:96px}
+    .skills dl{grid-template-columns:1fr}.skills dd{margin-bottom:8px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+
+<header class="top"><div class="wrap">
+  <a href="https://github.com/ShahiFtah" rel="noopener">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/shahiftah/" rel="noopener">LinkedIn ↗</a>
+  <a href="mailto:shahi55@outlook.com">E-post ↗</a>
+</div></header>
+
+<main id="main" class="wrap">
+
+  <div class="intro">
+    <p><span class="name">Shahi Ftah</span> → Informatiker fra UiO, nå master i entreprenørskap og innovasjon. Jeg bygger systemer som løser ekte problemer, og vil forstå forretningen bak dem.</p>
+    <p style="margin-top:14px"><a class="bracket" href="#om">[Mer om meg]</a></p>
+    <p class="now">Høst 2026 — Master i entreprenørskap &amp; innovasjonsledelse, UiO</p>
+  </div>
+
+  <!-- Utvalgte prosjekter -->
+  <section aria-labelledby="arbeid">
+    <h2 id="arbeid" class="label">Utvalgt arbeid</h2>
+
+    <div class="grid">
+      <a class="card wide reveal" href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener">
+        <div class="proj-head">
+          <h2>Fingerdeteksjon ↗ | Python · MediaPipe · OpenCV</h2>
+          <p>Computer Vision i sanntid</p>
+        </div>
+        <div class="panel t-a"><div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>hand_tracker.py</span></div>
+<pre><span class="k">import</span> cv2, mediapipe <span class="k">as</span> mp
+
+hands = mp.solutions.hands.Hands(max_num_hands=<span class="k">2</span>)
+<span class="k">for</span> frame <span class="k">in</span> camera():
+    tips = detect_fingertips(hands, frame)
+    <span class="c"># 5 fingre oppe → pause, 2 → neste</span>
+    gesture = classify(tips)</pre>
+        </div></div>
+        <div class="meta">
+          <h3>Sanntidsdeteksjon av fingertupper</h3>
+          <p>Gjenkjenner fingertupper fra webkamera og gjør dem om til enkle håndkontroller.</p>
+        </div>
+      </a>
+
+      <a class="card reveal" href="https://bursdagstracker-auth.vercel.app" rel="noopener">
+        <div class="panel t-b"><div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>bursdagstracker · live</span></div>
+<pre><span class="c">Kommende</span>
+● Mamma        <span class="k">om 3 dager</span>
+● Ahmed        12. des
+● Sara         29. des
+<span class="c">+ Legg til bursdag</span></pre>
+        </div></div>
+        <div class="meta">
+          <h3>Bursdagstracker ↗</h3>
+          <p>Holder oversikt over bursdager, med innlogging. Deployet på Vercel.</p>
+        </div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/ShahiFtah/LLM---CHATBOT" rel="noopener">
+        <div class="panel t-c"><div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>chat</span></div>
+<pre><span class="c">du ›</span> Forklar event-drevet arkitektur
+<span class="k">ai ›</span> Tjenester publiserer hendelser
+     i stedet for å kalle hverandre
+     direkte, så de kan …</pre>
+        </div></div>
+        <div class="meta">
+          <h3>LLM Chatbot</h3>
+          <p>Personlig AI-chatbot med OpenRouters gratis API. Kjører i nettleseren uten backend-kostnad.</p>
+        </div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/ShahiFtah/UDP-Directory-Service-Client" rel="noopener">
+        <div class="panel t-d"><div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>client.c</span></div>
+<pre>send_packet(sock, &amp;pkt, seq);
+<span class="k">if</span> (!wait_ack(sock, seq, TIMEOUT))
+    retransmit(&amp;pkt);
+<span class="c">/* katalogtre levert pålitelig over UDP */</span></pre>
+        </div></div>
+        <div class="meta">
+          <h3>UDP Directory Service</h3>
+          <p>Klient og server som sender katalogdata som et tre, med ACK for pålitelig levering. Skrevet i C.</p>
+        </div>
+      </a>
+
+      <a class="card reveal" href="https://github.com/ShahiFtah/Blue-Zone-participant---Event-Driven-Microservices-Workshop" rel="noopener">
+        <div class="panel t-e"><div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>order-service.ts</span></div>
+<pre>bus.subscribe(<span class="k">'order.created'</span>, <span class="k">async</span> (e) =&gt; {
+  <span class="k">await</span> reserveStock(e.items)
+  bus.publish(<span class="k">'stock.reserved'</span>, e.id)
+})</pre>
+        </div></div>
+        <div class="meta">
+          <h3>Event-Driven Microservices</h3>
+          <p>Mikrotjenester i TypeScript som snakker sammen gjennom hendelser. Fra Telenors Blå sone-workshop.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Flere prosjekter -->
+  <section aria-labelledby="flere">
+    <h2 id="flere" class="label">Flere prosjekter</h2>
+    <div class="list">
+      <a class="row" href="https://github.com/ShahiFtah/Labyrint" rel="noopener"><span>Labyrint-løser</span><span class="muted desc">Rekursiv løser for sykliske og asykliske labyrinter · Java</span><span class="arrow">↗</span></a>
+      <a class="row" href="https://github.com/ShahiFtah/Legesystem" rel="noopener"><span>Legesystem</span><span class="muted desc">Legemidler, resepter og leger med reseptkategorier · Java</span><span class="arrow">↗</span></a>
+      <a class="row" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener"><span>Sunify</span><span class="muted desc">App for solcelleanlegg · Kotlin</span><span class="arrow">↗</span></a>
+      <a class="row" href="https://github.com/ShahiFtah/emoji-frenzy" rel="noopener"><span>Emoji Frenzy</span><span class="muted desc">Raskt reaksjonsspill for spillkvelden · HTML/JS</span><span class="arrow">↗</span></a>
+      <a class="row" href="https://github.com/ShahiFtah?tab=repositories" rel="noopener"><span>Alle repoer</span><span class="muted desc">github.com/ShahiFtah</span><span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <!-- Om / erfaring / utdanning -->
+  <section id="om" aria-labelledby="om-h">
+    <div class="cols">
+      <div>
+        <h2 id="om-h" class="label">Om meg</h2>
+        <p style="margin:0;max-width:46ch">Gründer allerede på ungdomsskolen, gruppelærer for nye informatikkstudenter ved UiO, og sist bedriftsrådgiver i DNB. Jeg trives der teknologi møter mennesker og marked: backend, sikkerhet og ting folk faktisk trenger.</p>
+      </div>
+      <div class="skills">
+        <h2 class="label">Verktøy</h2>
+        <dl>
+          <dt>Språk</dt><dd>Python, Java, C, Kotlin, TypeScript, SQL</dd>
+          <dt>Verktøy</dt><dd>Git, Linux, Android Studio, Figma, Bruno</dd>
+          <dt>Metodikk</dt><dd>Agile/Scrum, CI/CD, TDD, IT-sikkerhet</dd>
+          <dt>Snakker</dt><dd>Norsk, engelsk, kurdisk, arabisk</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="erf">
+    <div class="cols">
+      <div>
+        <h2 id="erf" class="label">Erfaring</h2>
+        <ul class="entries">
+          <li><span>Bedriftsrådgiver, sommerjobb<span class="sub">DNB · Bedriftsmarked</span></span><span class="yr">2026</span></li>
+          <li><span>Gruppelærer &amp; retter, IN1020<span class="sub">Universitetet i Oslo</span></span><span class="yr">2023 – 2025</span></li>
+          <li><span>Medarbeider, deltid<span class="sub">KIWI Rakkestad</span></span><span class="yr">2023 – nå</span></li>
+          <li><span>Sesongarbeider<span class="sub">Erik Hauge Transport · Nortura</span></span><span class="yr">2019 – 2025</span></li>
+          <li><span>Gründer &amp; sekretær<span class="sub">Røyksuger EB · Ungt Entreprenørskap</span></span><span class="yr">2017 – 2018</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="label">Utdanning</h2>
+        <ul class="entries">
+          <li><span>Master, Entreprenørskap &amp; innovasjonsledelse<span class="sub">Universitetet i Oslo</span></span><span class="yr">2026 –</span></li>
+          <li><span>Bachelor, Informatikk (PROSA)<span class="sub">Universitetet i Oslo</span></span><span class="yr">2022 – 2026</span></li>
+          <li><span>Studiespesialisering, realfag<span class="sub">Mysen VGS</span></span><span class="yr">2019 – 2022</span></li>
+        </ul>
+        <p style="margin:18px 0 0"><a class="bracket" href="https://www.credly.com/users/shahi-ftah" rel="noopener">[10 sertifiseringer på Credly ↗]</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontakt">
+    <div style="width:100%">
+      <p class="big-contact"><a href="mailto:shahi55@outlook.com">La oss snakke →</a></p>
+    </div>
+    <span>© 2026 Shahi Ayad Ftah · Oslo</span>
+    <span><a href="https://github.com/ShahiFtah" rel="noopener">GitHub ↗</a> &nbsp; <a href="https://www.linkedin.com/in/shahiftah/" rel="noopener">LinkedIn ↗</a> &nbsp; <a href="mailto:shahi55@outlook.com">shahi55@outlook.com</a></span>
+  </footer>
+</main>
+
+<script>
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
