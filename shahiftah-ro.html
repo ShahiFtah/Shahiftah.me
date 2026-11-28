@@ -77,6 +77,7 @@ h1{font:700 clamp(34px,5.2vw,56px)/1.06 var(--display);letter-spacing:-.04em;mar
 .scene{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;isolation:isolate}
 .scene>svg.bgart{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .scene .stage{position:absolute;inset:0;display:grid;place-items:center;padding:8% 15%}
+.scene .stage.roomy{padding:13% 25% 15%}
 .shot{position:relative;width:100%}
 .shot>.inner{position:absolute;left:0;top:0;transform-origin:0 0}
 .win{border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(20,30,40,.08),0 30px 80px -20px rgba(20,30,40,.35)}
@@ -194,6 +195,9 @@ footer a:hover{color:var(--ink)}
   .work{padding-top:80px;gap:80px}
   .scene{aspect-ratio:4/4.2;border-radius:14px}
   .scene .stage{padding:8% 6%}
+  .scene .stage.roomy{padding:10% 6%}
+  .scene .stage.crop{place-items:start center;padding:9% 0 0 7%}
+  .scene .stage.crop .shot{justify-self:start}
   .case-b{grid-template-columns:minmax(0,1fr);gap:10px}
   section{padding-top:80px}
   .rows a{grid-template-columns:minmax(0,1fr) 20px;gap:2px 12px}
@@ -235,7 +239,7 @@ footer a:hover{color:var(--ink)}
         </div>
         <a class="scene" id="scene-hand" href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener" aria-label="Fingerdeteksjon på GitHub">
           <svg class="bgart" data-scene="fjord" aria-hidden="true"></svg>
-          <div class="stage"><div class="shot" data-w="720"><div class="inner">
+          <div class="stage roomy"><div class="shot" data-w="720"><div class="inner">
             <div class="win cam" role="img" aria-label="Kameravindu med en hånd der 21 landemerker spores">
               <div class="hd"><i></i><i></i><i></i>&nbsp;hand_tracker.py<span>● sporer</span></div>
               <div class="view">
@@ -264,7 +268,7 @@ footer a:hover{color:var(--ink)}
         </div>
         <a class="scene" href="https://bursdagstracker-auth.vercel.app" rel="noopener" aria-label="Åpne Bursdagsoversikt">
           <svg class="bgart" data-scene="skog" aria-hidden="true"></svg>
-          <div class="stage"><div class="shot" data-w="760"><div class="inner">
+          <div class="stage crop"><div class="shot" data-w="760" data-crop><div class="inner">
             <div class="win bt" role="img" aria-label="Bursdagsoversikt med fem registrerte personer, eksempeldata">
               <div class="hd"><span class="logo"><i></i></span><h4>Bursdagsoversikt</h4></div>
               <p class="sub">Administrer og følg opp fødselsdager i organisasjonen</p>
@@ -308,8 +312,6 @@ footer a:hover{color:var(--ink)}
                 <div class="m me">Forklar event-drevet arkitektur kort</div>
                 <div class="m ai">Tjenester sender hendelser i stedet for å kalle hverandre direkte. Da kan de skaleres og feile hver for seg.</div>
                 <div class="m me">Gi meg et eksempel</div>
-                <div class="m ai">En nettbutikk: «ordre opprettet» sendes ut, og lager, betaling og varsling reagerer hver for seg.</div>
-                <div class="m me">Perfekt, takk!</div>
                 <div class="m ai"><span class="typing"><i></i><i></i><i></i></span></div>
               </div>
               <div class="in"><span>Skriv en melding…</span><i>↑</i></div>
@@ -402,7 +404,7 @@ footer a:hover{color:var(--ink)}
 
   /* ---- Rolige naturflater (tegnet, ingen eksterne bilder) ---- */
   const SCENES = {
-    fjord: { sky:['#dbe3e8','#f2eee7'], sun:[820,250,'#fff7ea'], layers:[[300,90,'#c3ced6',11],[360,110,'#a9b8c3',5],[420,80,'#8ea1ae',23]], water:['#b7c5cd','#dfe6e9',470], mist:[[330,'#f4f1ec'],[440,'#eef0f0']] },
+    fjord: { sky:['#d6e0e6','#f3efe8'], sun:[860,230,'#fff6e8'], layers:[[290,150,'#c9d3da',11],[360,170,'#adbcc6',5],[430,120,'#8fa2b0',23]], water:['#a9bac4','#e3e9eb',480], mist:[[320,'#f1efea'],null,[470,'#e9eef0']], reflect:true },
     skog:  { sky:['#e4e9df','#f4f2ea'], sun:[300,230,'#fbf8ee'], layers:[[330,70,'#cdd6c4',3],[390,90,'#b2c0a8',17],[460,100,'#94a68b',29],[560,80,'#788c6f',41]], mist:[[370,'#f2f3ec'],[450,'#eef0e8'],[530,'#e9ece2']] },
     kyst:  { sky:['#f1dfcf','#f7efe6'], sun:[640,300,'#fff3e3'], layers:[[390,40,'#cbbfb4',7]], water:['#c7d0cf','#e9e4dc',420], dunes:[[600,60,'#e7d4c0',13],[680,50,'#dcc4ab',31]], mist:[[410,'#f6eee6']] }
   };
@@ -428,10 +430,12 @@ footer a:hover{color:var(--ink)}
       el('stop',{offset:0,'stop-color':S.water[0]},wg); el('stop',{offset:1,'stop-color':S.water[1]},wg); }
     S.layers.forEach(([y,a,c,seed],i) => {
       el('path',{d:ridge(mkRnd(seed), y, a), fill:c},svg);
-      if (S.mist[i]) el('rect',{x:-100,y:S.mist[i][0]-10,width:1400,height:60,fill:S.mist[i][1],opacity:.75,filter:`url(#${id}b)`},svg);
+      if (S.mist[i]) el('rect',{x:-100,y:S.mist[i][0]-10,width:1400,height:50,fill:S.mist[i][1],opacity:.6,filter:`url(#${id}b)`},svg);
     });
     if (S.water) {
       el('rect',{y:S.water[2],width:1200,height:750-S.water[2],fill:`url(#${id}w)`},svg);
+      if (S.reflect) { const rf = el('path',{d:ridge(mkRnd(23), S.layers[2][0], S.layers[2][1]), fill:S.layers[2][2], opacity:.18,
+        transform:`translate(0 ${2*S.water[2]}) scale(1 -1)`},svg); }
       const r = mkRnd(5); for (let k = 0; k < 9; k++) el('rect',{x:120 + r()*900,y:S.water[2] + 20 + k*28,width:60 + r()*160,height:1.5,rx:1,fill:'#fff',opacity:.35},svg);
     }
     (S.dunes || []).forEach(([y,a,c,seed]) => el('path',{d:ridge(mkRnd(seed), y, a, 5), fill:c},svg));
@@ -455,7 +459,8 @@ footer a:hover{color:var(--ink)}
     const cs = getComputedStyle(stage), aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     inner.style.width = w + 'px';
-    const k = Math.min(aw / w, ah / inner.offsetHeight, 1);
+    const crop = s.hasAttribute('data-crop') && innerWidth < 760;
+    const k = crop ? Math.min(aw / w, 1) : Math.min(aw / w, ah / inner.offsetHeight, 1);
     inner.style.transform = `scale(${k})`;
     s.style.width = (w * k) + 'px'; s.style.height = (inner.offsetHeight * k) + 'px';
   });
