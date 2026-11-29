@@ -15,8 +15,12 @@
 <meta property="og:url" content="https://shahiftah.me/">
 <meta property="og:title" content="Shahi Ftah — Masterstudent i entreprenørskap, innovasjon & IT">
 <meta property="og:description" content="Masterstudent ved UiO med bakgrunn i informatikk, programmering og systemarkitektur.">
-<meta property="og:image" content="https://shahiftah.me/og-image.png">
+<meta property="og:image" content="https://shahiftah.me/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shahi Ftah – Jeg bygger systemer folk faktisk trenger. Tegnet fjord med en hytte som har lys i vinduet.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shahiftah.me/og-image.png?v=2">
 <title>Shahi Ftah — Informatiker og masterstudent, UiO</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahi Ayad Ftah","url":"https://shahiftah.me/","jobTitle":"Masterstudent i entreprenørskap og innovasjon","alumniOf":"Universitetet i Oslo","address":{"@type":"PostalAddress","addressLocality":"Oslo","addressCountry":"NO"},"sameAs":["https://github.com/ShahiFtah","https://www.linkedin.com/in/shahiftah/","https://www.credly.com/users/shahi-ftah"]}</script>
 <script>
@@ -444,8 +448,12 @@ footer a:hover{color:var(--ink)}
     });
     if (S.water) {
       el('rect',{y:S.water[2],width:1200,height:750-S.water[2],fill:`url(#${id}w)`},svg);
-      if (S.reflect) { const rf = el('path',{d:ridge(mkRnd(23), S.layers[2][0], S.layers[2][1]), fill:S.layers[2][2], opacity:.18,
-        transform:`translate(0 ${2*S.water[2]}) scale(1 -1)`},svg); }
+      if (S.reflect) {
+        /* speilingen klippes til vannflaten, ellers lekker den flate bunnen opp i himmelen som en strek */
+        const cp = el('clipPath',{id:id+'c'},defs); el('rect',{y:S.water[2],width:1200,height:750-S.water[2]},cp);
+        const rg = el('g',{'clip-path':`url(#${id}c)`},svg);
+        el('path',{d:ridge(mkRnd(23), S.layers[2][0], S.layers[2][1]), fill:S.layers[2][2], opacity:.18,
+          transform:`translate(0 ${2*S.water[2]}) scale(1 -1)`},rg); }
       const r = mkRnd(5); for (let k = 0; k < 9; k++) el('rect',{x:120 + r()*900,y:S.water[2] + 20 + k*28,width:60 + r()*160,height:1.5,rx:1,fill:'#fff',opacity:.35},svg);
     }
     (S.dunes || []).forEach(([y,a,c,seed]) => el('path',{d:ridge(mkRnd(seed), y, a, 5), fill:c},svg));
