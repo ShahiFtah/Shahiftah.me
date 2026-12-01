@@ -72,12 +72,16 @@ a{color:inherit;text-decoration:none}
 @media (max-width:340px){.wrap{padding:0 16px}.top nav{gap:9px;font-size:12px}}
 
 /* Intro */
-.intro{padding:80px 0 0;max-width:660px}
-h1{font:700 clamp(32px,4.6vw,50px)/1.08 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
-.intro p{font-size:18px;color:var(--mute);margin:20px 0 0;max-width:52ch}
+.intro{padding:96px 0 0;max-width:580px}
+/* Rolig intro: vanlig tekststørrelse, første setning mørk, resten dempet */
+.intro h1,.intro p{font:400 18px/1.65 var(--font);margin:0;max-width:none}
+.intro h1{color:var(--ink);font-weight:500;text-wrap:pretty}
+.intro p{color:var(--mute)}
+.intro h1+p{margin-top:12px}
+.intro .now{font-size:15px;margin-top:28px;color:var(--ink)}
 .intro>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.intro>:nth-child(2){animation-delay:.08s}.intro>:nth-child(3){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.now{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:15px}
+.now{display:inline-flex;align-items:center;gap:9px}
 
 /* ---------- Utvalgte prosjekter ---------- */
 .work{padding-top:var(--space);display:grid;gap:var(--space)}
@@ -209,7 +213,8 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:760px){
   .top nav{gap:16px}
-  .intro{padding-top:40px}
+  .intro{padding-top:48px}
+  .intro h1,.intro p{font-size:17px}
   :root{--space:80px}
   .scene{aspect-ratio:4/4.2;border-radius:14px}
   .scene .stage{padding:8% 6%}
@@ -242,8 +247,8 @@ footer a:hover{color:var(--ink)}
 
   <main id="main">
     <div class="intro">
-      <h1>Jeg bygger systemer folk faktisk trenger.</h1>
-      <p>Informatiker fra UiO, nå master i entreprenørskap og innovasjon. Backend, sikkerhet, og forretningen rundt koden.</p>
+      <h1>Informatiker fra UiO og masterstudent i entreprenørskap og innovasjon.</h1>
+      <p>Jeg liker å bygge backend og sikre systemer, og å forstå hva de faktisk skal brukes til. Sist var jeg bedriftsrådgiver i DNB.</p>
       <p class="now"><span class="dot" aria-hidden="true"></span><span>Nå: <span class="mute">Master ved UiO, høst 2026</span></span></p>
     </div>
 
