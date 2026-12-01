@@ -226,6 +226,9 @@ footer a:hover{color:var(--ink)}
   .cols{grid-template-columns:minmax(0,1fr);gap:64px}
   .kit{grid-template-columns:minmax(0,1fr);gap:2px}.kit dd{margin-bottom:12px}
 }
+/* Rolig overskrift: navnet mørkt, resten dempet, som én setning */
+.intro h1.b{font-size:clamp(26px,3.2vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.025em;max-width:24ch}
+.intro h1.b span{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -242,8 +245,8 @@ footer a:hover{color:var(--ink)}
 
   <main id="main">
     <div class="intro">
-      <h1>Fra idé til noe som virker.</h1>
-      <p>Informatiker fra UiO, nå master i entreprenørskap og innovasjon. Backend, sikkerhet, og forretningen rundt koden.</p>
+      <h1 class="b">Shahi Ftah <span>har bachelor i informatikk fra UiO og tar nå master i entreprenørskap og innovasjon.</span></h1>
+      <p>Backend, sikkerhet, og forretningen rundt koden.</p>
       <p class="now"><span class="dot" aria-hidden="true"></span><span>Nå: <span class="mute">Master ved UiO, høst 2026</span></span></p>
     </div>
 
