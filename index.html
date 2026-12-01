@@ -42,6 +42,7 @@ var d=new URLSearchParams(location.search).get('design');if(d&&m[d])location.rep
   --display:"Space Grotesk","Inter",system-ui,sans-serif;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --space:120px; /* luft mellom alle seksjoner */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d0c;--ink:#f0f0eb;--mute:#9e9e97;--hair:rgba(255,255,255,.1);--sig-ink:#ff7a3d}}
 :root[data-theme=dark]{--bg:#0d0d0c;--ink:#f0f0eb;--mute:#9e9e97;--hair:rgba(255,255,255,.1);--sig-ink:#ff7a3d;color-scheme:dark}
@@ -49,6 +50,7 @@ var d=new URLSearchParams(location.search).get('design');if(d&&m[d])location.rep
 
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
+p{text-wrap:pretty}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:4px}
@@ -65,6 +67,9 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:9px;font:700 16px/1 var(--display);letter-spacing:-.02em}
 .top nav{display:flex;gap:22px;font-size:14px}
 .top nav a{color:var(--mute);transition:color .2s}.top nav a:hover{color:var(--ink)}
+.brand,.top nav a{white-space:nowrap}
+@media (max-width:400px){.wrap{padding:0 20px}.top{gap:12px}.top nav{gap:12px;font-size:13px}}
+@media (max-width:340px){.wrap{padding:0 16px}.top nav{gap:9px;font-size:12px}}
 
 /* Intro */
 .intro{padding:80px 0 0;max-width:660px}
@@ -72,15 +77,15 @@ h1{font:700 clamp(32px,4.6vw,50px)/1.08 var(--display);letter-spacing:-.035em;ma
 .intro p{font-size:18px;color:var(--mute);margin:20px 0 0;max-width:52ch}
 .intro>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.intro>:nth-child(2){animation-delay:.08s}.intro>:nth-child(3){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.now{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:14px}
+.now{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:15px}
 
 /* ---------- Utvalgte prosjekter ---------- */
-.work{padding-top:120px;display:grid;gap:110px}
+.work{padding-top:var(--space);display:grid;gap:var(--space)}
 .case-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .case-h h2{font:600 16px/1.4 var(--font);margin:0;display:flex;align-items:center;gap:10px}
 .case-h .when{font:400 13px var(--mono);color:var(--mute)}
 .tag{font:400 11px var(--mono);color:var(--sig-ink);border:1px solid currentColor;border-radius:6px;padding:1px 6px}
-.case-h p{margin:2px 0 0;color:var(--mute);width:100%}
+.case-h p{margin:2px 0 0;color:var(--mute);flex:0 0 100%}
 
 .scene{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;isolation:isolate}
 .scene>svg.bgart{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -167,7 +172,7 @@ h1{font:700 clamp(32px,4.6vw,50px)/1.08 var(--display);letter-spacing:-.035em;ma
 .cam .read.r{left:auto;right:16px;text-align:right}
 
 /* Flere prosjekter */
-section{padding-top:120px}
+section{padding-top:var(--space)}
 h2.lab{font:500 14px/1 var(--font);color:var(--mute);margin:0 0 22px}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
 .rows a{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,170px) 20px;gap:24px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--hair)}
@@ -178,46 +183,48 @@ h2.lab{font:500 14px/1 var(--font);color:var(--mute);margin:0 0 22px}
 
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
 .cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
-.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--hair)}
 .cv b{font-weight:600}
 .cv span.s{display:block;color:var(--mute);font-size:15px}
-.cv .y{font:400 13px var(--mono);color:var(--mute);white-space:nowrap;padding-top:2px}
+.cv .y{font:400 13px var(--mono);color:var(--mute);white-space:nowrap}
 .cv li.on .y{color:var(--sig-ink)}
 .about{font-size:clamp(19px,2.1vw,22px);line-height:1.5;max-width:40ch;margin:0}
 .kit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 24px;margin:0;font-size:15px}
 .kit dt{color:var(--mute)}.kit dd{margin:0}
 .certline{font-size:15px;color:var(--mute);max-width:70ch;margin:0}
 .certline b{color:var(--ink);font-weight:600}
+h2.lab.gap{margin-top:48px}
+.certline .link{color:var(--ink);white-space:nowrap}
 
-.contact{padding-top:130px}
+.contact{padding-top:var(--space)}
 .contact p{margin:0 0 14px;color:var(--mute)}
 .big{display:inline-flex;align-items:center;gap:14px;max-width:100%;overflow-wrap:anywhere;font:700 clamp(24px,7vw,58px)/1.05 var(--display);letter-spacing:-.04em;border-bottom:3px solid var(--hair);padding-bottom:6px;transition:border-color .25s}
 .big:hover{border-color:var(--sig)}
 .big::after{content:"→";font-weight:500;transition:transform .3s}
 .big:hover::after{transform:translateX(6px)}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:110px;padding:22px 0 36px;border-top:1px solid var(--hair);font-size:14px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:var(--space);padding:22px 0 36px;border-top:1px solid var(--hair);font-size:14px;color:var(--mute)}
 footer a:hover{color:var(--ink)}
 
+.scene.off *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:760px){
   .top nav{gap:16px}
   .intro{padding-top:40px}
-  .work{padding-top:80px;gap:80px}
+  :root{--space:80px}
   .scene{aspect-ratio:4/4.2;border-radius:14px}
   .scene .stage{padding:8% 6%}
   .scene .stage.roomy{padding:10% 6%}
   .scene .stage.crop{place-items:start center;padding:9% 0 0 7%}
   .scene .stage.crop .shot{justify-self:start}
+  .case-h{flex-direction:column;align-items:flex-start;gap:2px}
+  .case-h p{margin-top:8px}
   .case-b{grid-template-columns:minmax(0,1fr);gap:10px}
-  section{padding-top:80px}
   .rows a{grid-template-columns:minmax(0,1fr) 20px;gap:2px 12px}
   .rows .d{grid-column:1;grid-row:2;color:var(--mute);font-size:15px}
   .rows .tech{grid-column:1;grid-row:3}
   .rows .ar{grid-column:2;grid-row:1}
   .cols{grid-template-columns:minmax(0,1fr);gap:64px}
   .kit{grid-template-columns:minmax(0,1fr);gap:2px}.kit dd{margin-bottom:12px}
-  .contact{padding-top:90px}
-  footer{margin-top:80px}
 }
 </style>
 </head>
@@ -387,8 +394,8 @@ footer a:hover{color:var(--ink)}
             <li><div><b>Bachelor, Informatikk (PROSA)</b><span class="s">Universitetet i Oslo</span></div><span class="y">2022–26</span></li>
             <li><div><b>Realfag</b><span class="s">Mysen VGS</span></div><span class="y">2019–22</span></li>
           </ul>
-          <h2 class="lab" style="margin-top:44px">Sertifiseringer</h2>
-          <p class="certline"><b>10 kurs</b> fra blant annet University of Helsinki, Telenor, IBM, Google og NSM, som Elements of AI og Grunnprinsipper for IKT-sikkerhet. <a class="link" href="https://www.credly.com/users/shahi-ftah" rel="noopener" style="color:var(--ink)">IBM-merkene på Credly ↗</a></p>
+          <h2 class="lab gap">Sertifiseringer</h2>
+          <p class="certline"><b>10 kurs</b> fra blant annet University of Helsinki, Telenor, IBM, Google og NSM, som Elements of AI og Grunnprinsipper for IKT-sikkerhet. <a class="link" href="https://www.credly.com/users/shahi-ftah" rel="noopener">IBM-merkene på Credly ↗</a></p>
         </div>
       </div>
     </section>
@@ -444,8 +451,12 @@ footer a:hover{color:var(--ink)}
     });
     if (S.water) {
       el('rect',{y:S.water[2],width:1200,height:750-S.water[2],fill:`url(#${id}w)`},svg);
-      if (S.reflect) { const rf = el('path',{d:ridge(mkRnd(23), S.layers[2][0], S.layers[2][1]), fill:S.layers[2][2], opacity:.18,
-        transform:`translate(0 ${2*S.water[2]}) scale(1 -1)`},svg); }
+      if (S.reflect) {
+        /* speilingen klippes til vannflaten, ellers lekker den flate bunnen opp i himmelen som en strek */
+        const cp = el('clipPath',{id:id+'c'},defs); el('rect',{y:S.water[2],width:1200,height:750-S.water[2]},cp);
+        const rg = el('g',{'clip-path':`url(#${id}c)`},svg);
+        el('path',{d:ridge(mkRnd(23), S.layers[2][0], S.layers[2][1]), fill:S.layers[2][2], opacity:.18,
+          transform:`translate(0 ${2*S.water[2]}) scale(1 -1)`},rg); }
       const r = mkRnd(5); for (let k = 0; k < 9; k++) el('rect',{x:120 + r()*900,y:S.water[2] + 20 + k*28,width:60 + r()*160,height:1.5,rx:1,fill:'#fff',opacity:.35},svg);
     }
     (S.dunes || []).forEach(([y,a,c,seed]) => el('path',{d:ridge(mkRnd(seed), y, a, 5), fill:c},svg));
@@ -506,6 +517,10 @@ footer a:hover{color:var(--ink)}
   const loop = ts => { t = ts; cx += (tx - cx) * .08; cy += (ty - cy) * .08; render(); raf = running ? requestAnimationFrame(loop) : 0; };
   const vis = new IntersectionObserver(([e]) => { running = e.isIntersecting && !reduce; if (running && !raf) raf = requestAnimationFrame(loop); });
   vis.observe(scene);
+
+  /* Prikkene i chatten og ringene på fingertuppene står stille når de ikke vises */
+  const idle = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+  document.querySelectorAll('.scene').forEach(s => idle.observe(s));
 }
 </script>
 </body>
