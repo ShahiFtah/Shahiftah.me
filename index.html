@@ -88,9 +88,9 @@ h1{font:700 clamp(32px,4.6vw,50px)/1.08 var(--display);letter-spacing:-.035em;ma
 .case-h p{margin:2px 0 0;color:var(--mute);flex:0 0 100%}
 
 .scene{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;isolation:isolate}
-.scene>svg.bgart{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scene>svg.bgart{filter:brightness(.82) saturate(.9)}}
-:root[data-theme=dark] .scene>svg.bgart{filter:brightness(.82) saturate(.9)}
+.scene>.bgart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scene>.bgart{filter:brightness(.82) saturate(.9)}}
+:root[data-theme=dark] .scene>.bgart{filter:brightness(.82) saturate(.9)}
 .scene .stage{position:absolute;inset:0;display:grid;place-items:center;padding:8% 15%}
 .scene .stage.roomy{padding:13% 25% 15%}
 .shot{position:relative;width:100%}
@@ -285,7 +285,7 @@ footer a:hover{color:var(--ink)}
           <p>Tre små apper som lar deg styre datamaskinen med hånden, via et vanlig webkamera.</p>
         </div>
         <a class="scene" id="scene-hand" href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener" tabindex="-1" aria-hidden="true">
-          <svg class="bgart" data-scene="fjord" aria-hidden="true"></svg>
+          <img class="bgart" src="/img/bg-hav.webp" alt="" width="1200" height="750" loading="eager" decoding="async">
           <div class="stage roomy"><div class="shot" data-w="720"><div class="inner">
             <div class="win cam" aria-hidden="true">
               <div class="hd"><i></i><i></i><i></i>&nbsp;hand_tracker.py<span>● sporer</span></div>
@@ -314,7 +314,7 @@ footer a:hover{color:var(--ink)}
           <p>Android-app som regner ut om solcellepaneler lønner seg på taket ditt.</p>
         </div>
         <a class="scene" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener" tabindex="-1" aria-hidden="true">
-          <svg class="bgart" data-scene="sol" aria-hidden="true"></svg>
+          <img class="bgart" src="/img/bg-eng.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
           <div class="stage phone"><div class="shot" data-w="340" data-crop><div class="inner">
             <div class="win su" aria-hidden="true">
               <div class="sb"><span>9:41</span><span>● ● ●</span></div>
@@ -345,7 +345,7 @@ footer a:hover{color:var(--ink)}
           <p>Fullstack-app som holder oversikt over bursdager og sender gratulasjonen selv.</p>
         </div>
         <a class="scene" href="https://github.com/ShahiFtah/Bursdagstracker-auth" rel="noopener" tabindex="-1" aria-hidden="true">
-          <svg class="bgart" data-scene="skog" aria-hidden="true"></svg>
+          <img class="bgart" src="/img/bg-fjell.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
           <div class="stage crop"><div class="shot" data-w="760" data-crop><div class="inner">
             <div class="win bt" aria-hidden="true">
               <div class="hd"><span class="logo"><i></i></span><div class="h4">Bursdagsoversikt</div></div>
@@ -382,7 +382,7 @@ footer a:hover{color:var(--ink)}
           <p>En egen chatbot med webgrensesnitt og en gratis språkmodell.</p>
         </div>
         <a class="scene" href="https://github.com/ShahiFtah/LLM---CHATBOT" rel="noopener" tabindex="-1" aria-hidden="true">
-          <svg class="bgart" data-scene="kyst" aria-hidden="true"></svg>
+          <img class="bgart" src="/img/bg-kyst.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
           <div class="stage"><div class="shot" data-w="600"><div class="inner">
             <div class="win ch" aria-hidden="true">
               <div class="hd"><span class="bot"><i></i></span><div><b>Min AI-assistent</b><small>Llama 3.3 via OpenRouter</small></div><span class="on">Tilkoblet</span></div>
@@ -482,50 +482,6 @@ footer a:hover{color:var(--ink)}
   const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-
-  /* ---- Rolige naturflater (tegnet, ingen eksterne bilder) ---- */
-  const SCENES = {
-    fjord: { sky:['#d6e0e6','#f3efe8'], sun:[860,230,'#fff6e8'], layers:[[290,150,'#c9d3da',11],[360,170,'#adbcc6',5],[430,120,'#8fa2b0',23]], water:['#a9bac4','#e3e9eb',480], mist:[[320,'#f1efea'],null,[470,'#e9eef0']], reflect:true },
-    skog:  { sky:['#e4e9df','#f4f2ea'], sun:[300,230,'#fbf8ee'], layers:[[330,70,'#cdd6c4',3],[390,90,'#b2c0a8',17],[460,100,'#94a68b',29],[560,80,'#788c6f',41]], mist:[[370,'#f2f3ec'],[450,'#eef0e8'],[530,'#e9ece2']] },
-    sol:   { sky:['#f5e3c4','#fbf6ec'], sun:[900,190,'#fff0c8'], layers:[[350,90,'#ddd3b6',19],[430,80,'#c3c59e',37],[520,70,'#a3b080',43]], mist:[[390,'#f9f2e3'],[470,'#f2f0e1'],null] },
-    kyst:  { sky:['#f1dfcf','#f7efe6'], sun:[640,300,'#fff3e3'], layers:[[390,40,'#cbbfb4',7]], water:['#c7d0cf','#e9e4dc',420], dunes:[[600,60,'#e7d4c0',13],[680,50,'#dcc4ab',31]], mist:[[410,'#f6eee6']] }
-  };
-  const mkRnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const ridge = (rnd, y0, amp, n = 8) => {
-    const pts = Array.from({length:n+1}, (_,i) => [i * 1200 / n, y0 + (rnd() - .5) * amp]);
-    let d = `M0 750L0 ${pts[0][1]}`;
-    for (let i = 0; i < n; i++) { const [x1,y1] = pts[i], [x2,y2] = pts[i+1]; d += `Q${x1 + (x2-x1)*.5} ${Math.min(y1,y2) - amp*.25*rnd()} ${x2} ${y2}`; }
-    return d + 'L1200 750Z';
-  };
-  let gid = 0;
-  document.querySelectorAll('svg.bgart').forEach(svg => {
-    const S = SCENES[svg.dataset.scene], id = 'g' + (gid++);
-    svg.setAttribute('viewBox','0 0 1200 750'); svg.setAttribute('preserveAspectRatio','xMidYMid slice');
-    const defs = el('defs',{},svg);
-    const lg = el('linearGradient',{id:id+'s',x1:0,y1:0,x2:0,y2:1},defs);
-    el('stop',{offset:0,'stop-color':S.sky[0]},lg); el('stop',{offset:1,'stop-color':S.sky[1]},lg);
-    const bl = el('filter',{id:id+'b',x:'-20%',y:'-50%',width:'140%',height:'200%'},defs); el('feGaussianBlur',{stdDeviation:22},bl);
-    const sb = el('filter',{id:id+'u',x:'-100%',y:'-100%',width:'300%',height:'300%'},defs); el('feGaussianBlur',{stdDeviation:40},sb);
-    el('rect',{width:1200,height:750,fill:`url(#${id}s)`},svg);
-    el('circle',{cx:S.sun[0],cy:S.sun[1],r:120,fill:S.sun[2],filter:`url(#${id}u)`},svg);
-    if (S.water) { const wg = el('linearGradient',{id:id+'w',x1:0,y1:0,x2:0,y2:1},defs);
-      el('stop',{offset:0,'stop-color':S.water[0]},wg); el('stop',{offset:1,'stop-color':S.water[1]},wg); }
-    S.layers.forEach(([y,a,c,seed],i) => {
-      el('path',{d:ridge(mkRnd(seed), y, a), fill:c},svg);
-      if (S.mist[i]) el('rect',{x:-100,y:S.mist[i][0]-10,width:1400,height:50,fill:S.mist[i][1],opacity:.6,filter:`url(#${id}b)`},svg);
-    });
-    if (S.water) {
-      el('rect',{y:S.water[2],width:1200,height:750-S.water[2],fill:`url(#${id}w)`},svg);
-      if (S.reflect) {
-        /* speilingen klippes til vannflaten, ellers lekker den flate bunnen opp i himmelen som en strek */
-        const cp = el('clipPath',{id:id+'c'},defs); el('rect',{y:S.water[2],width:1200,height:750-S.water[2]},cp);
-        const rg = el('g',{'clip-path':`url(#${id}c)`},svg);
-        el('path',{d:ridge(mkRnd(23), S.layers[2][0], S.layers[2][1]), fill:S.layers[2][2], opacity:.18,
-          transform:`translate(0 ${2*S.water[2]}) scale(1 -1)`},rg); }
-      const r = mkRnd(5); for (let k = 0; k < 9; k++) el('rect',{x:120 + r()*900,y:S.water[2] + 20 + k*28,width:60 + r()*160,height:1.5,rx:1,fill:'#fff',opacity:.35},svg);
-    }
-    (S.dunes || []).forEach(([y,a,c,seed]) => el('path',{d:ridge(mkRnd(seed), y, a, 5), fill:c},svg));
-  });
 
   /* ---- Bursdagsrader (oppdiktede personer) ---- */
   const people = [
