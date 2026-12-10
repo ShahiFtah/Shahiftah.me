@@ -54,6 +54,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-w
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--sig);color:#111}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:8px 12px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .mute{color:var(--mute)}
@@ -74,6 +75,7 @@ a{color:inherit;text-decoration:none}
 .intro{padding:80px 0 0;max-width:660px}
 h1{font:700 clamp(32px,4.6vw,50px)/1.08 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance}
 .intro p{font-size:18px;color:var(--mute);margin:20px 0 0;max-width:52ch}
+.intro .sr+p{margin-top:0;color:var(--ink)}
 .intro>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.intro>:nth-child(2){animation-delay:.08s}.intro>:nth-child(3){animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .now{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:15px}
@@ -242,7 +244,7 @@ footer a:hover{color:var(--ink)}
 
   <main id="main">
     <div class="intro">
-      <h1>I build systems people actually need.</h1>
+      <h1 class="sr">Shahi Ftah</h1>
       <p>Informatics graduate from the University of Oslo, now doing a master's in entrepreneurship and innovation. Backend, security, and the business around the code.</p>
       <p class="now"><span class="dot" aria-hidden="true"></span><span>Now: <span class="mute">Master's at UiO, fall 2026</span></span></p>
     </div>
