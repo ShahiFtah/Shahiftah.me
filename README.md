@@ -22,7 +22,8 @@ kort intro, tre utvalgte prosjekter som «skjermbilder» på tegnede naturflater
 - Strukturert data (schema.org Person) for søkemotorer
 
 ## Filer
-- `index.html` – forsiden
+- `index.html` – forsiden (norsk)
+- `en/index.html` – engelsk versjon av forsiden (shahiftah.me/en/). Samme design, bare oversatt tekst – husk å oppdatere begge
 - `shahiftah-tbanelinja.html`, `shahiftah-byggetegning.html`, `shahiftah-systemboot.html`, `shahiftah-signal.html` – eldre konsepter
 - `vendor/` – GSAP, ScrollTrigger og Lenis (brukes av de eldre konseptene)
 - `gammel.html` + `certificates.css` – den aller første versjonen
