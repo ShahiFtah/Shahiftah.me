@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
 <meta name="author" content="Shahi Ayad Ftah">
-<meta name="description" content="Shahi Ftah — informatiker fra UiO og masterstudent i entreprenørskap og innovasjonsledelse. Backend, sikkerhet og ting folk trenger.">
+<meta name="description" content="Shahi Ftah — informatiker fra UiO og masterstudent i entreprenørskap og innovasjonsledelse. Forretningsutvikling og produkt, med programmering i bunn. Gründerskolen i San Francisco 2027.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://shahiftah.me/">
@@ -136,6 +136,34 @@ h1{font:700 clamp(32px,4.6vw,50px)/1.08 var(--display);letter-spacing:-.035em;ma
 .bt .x{width:26px;height:26px;border:1px solid #e3e6ec;border-radius:7px;display:grid;place-items:center;color:#6f7685;font-size:12px}
 .bt .foot{color:#646b7a;font-size:12px;margin-top:10px}
 
+
+/* Sunify – solcelleapp, gjenskapt med oppdiktede tall */
+.win.su{border-radius:30px}
+.su{width:340px;background:#fff;color:#1c1917;font:400 14px/1.4 "Inter",system-ui,sans-serif;padding:14px 18px 20px}
+.su .sb{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#44403c;padding:0 4px 10px}
+.su .ap{display:flex;align-items:center;gap:10px}
+.su .lg{width:30px;height:30px;border-radius:9px;background:#fef3c7;display:grid;place-items:center}
+.su .lg i{width:13px;height:13px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.25)}
+.su .ap b{font:700 18px/1 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
+.su .addr{margin-top:12px;background:#f5f5f4;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#57534e}
+.su .map{margin-top:10px;height:118px;border-radius:12px;overflow:hidden;background:#eceae4}
+.su .map svg{display:block;width:100%;height:100%}
+.su .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.su .kpi div{border:1px solid #e7e5e4;border-radius:12px;padding:10px 12px}
+.su .kpi b{display:block;font:700 19px/1.1 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
+.su .kpi span{font-size:11px;color:#78716c}
+.su .pay{margin-top:8px;border:1px solid #e7e5e4;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:11.5px;color:#78716c}
+.su .pay b{font-size:14px;color:#1c1917}
+.su .pay .tr{flex:0 0 100%;height:6px;border-radius:3px;background:#f5f5f4;margin-top:8px;overflow:hidden}
+.su .pay .tr i{display:block;height:100%;width:42%;border-radius:3px;background:#f59e0b}
+.su .chart{margin-top:12px}
+.su .chart small{font-size:11px;color:#78716c}
+.su .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:74px;margin-top:6px}
+.su .bars i{display:block;border-radius:3px 3px 1px 1px;background:#fcd34d}
+.su .bars i.hi{background:#f59e0b}
+.su .mo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:4px;font-size:9px;color:#a8a29e;text-align:center}
+.su .btn{margin-top:14px;background:#1c1917;color:#fff;border-radius:12px;padding:11px;text-align:center;font-weight:600;font-size:13px}
+
 /* Chat */
 .ch{width:600px;background:#fff;color:#16181d;font:400 14px/1.45 "Inter",system-ui,sans-serif}
 .ch .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #eceef1}
@@ -214,6 +242,7 @@ footer a:hover{color:var(--ink)}
   .scene{aspect-ratio:4/4.2;border-radius:14px}
   .scene .stage{padding:8% 6%}
   .scene .stage.roomy{padding:10% 6%}
+  .scene .stage.phone{place-items:start center;padding:9% 22% 0}
   .scene .stage.crop{place-items:start center;padding:9% 0 0 7%}
   .scene .stage.crop .shot{justify-self:start}
   .case-h{flex-direction:column;align-items:flex-start;gap:2px}
@@ -244,7 +273,7 @@ footer a:hover{color:var(--ink)}
   <main id="main">
     <div class="intro">
       <h1 class="sr">Shahi Ftah</h1>
-      <p>Informatiker fra UiO, nå master i entreprenørskap og innovasjon. Backend, sikkerhet, og forretningen rundt koden.</p>
+      <p>Informatiker fra UiO, nå master i entreprenørskap og innovasjon. Forretningsutvikling og produkt, med programmering i bunn.</p>
       <p class="now"><span class="dot" aria-hidden="true"></span><span>Nå: <span class="mute">Master ved UiO, høst 2026</span></span></p>
     </div>
 
@@ -278,7 +307,38 @@ footer a:hover{color:var(--ink)}
         </div>
       </article>
 
-      <!-- 2 Bursdagstracker -->
+      <!-- 2 Sunify -->
+      <article>
+        <div class="case-h">
+          <h2>Sunify <span class="tag">team på 6</span></h2><span class="when">Kotlin · Jetpack Compose · Android</span>
+          <p>Android-app som regner ut om solcellepaneler lønner seg på taket ditt.</p>
+        </div>
+        <a class="scene" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener" tabindex="-1" aria-hidden="true">
+          <svg class="bgart" data-scene="sol" aria-hidden="true"></svg>
+          <div class="stage phone"><div class="shot" data-w="340" data-crop><div class="inner">
+            <div class="win su" aria-hidden="true">
+              <div class="sb"><span>9:41</span><span>● ● ●</span></div>
+              <div class="ap"><span class="lg"><i></i></span><b>Sunify</b></div>
+              <div class="addr">⌖ &nbsp;Solveien 12, Oslo</div>
+              <div class="map"><svg viewBox="0 0 304 118" preserveAspectRatio="xMidYMid slice"><rect width="304" height="118" fill="#eceae4"/><path d="M0 70H304M120 0V118M220 0L250 118" stroke="#fff" stroke-width="9"/><rect x="18" y="14" width="80" height="40" rx="3" fill="#dcd8cf"/><rect x="18" y="84" width="84" height="30" rx="3" fill="#dcd8cf"/><rect x="138" y="84" width="70" height="30" rx="3" fill="#dcd8cf"/><rect x="258" y="84" width="40" height="30" rx="3" fill="#dcd8cf"/><rect x="258" y="10" width="40" height="44" rx="3" fill="#dcd8cf"/><g><rect x="138" y="12" width="72" height="44" rx="3" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/><path d="M146 20h56M146 29h56M146 38h56M146 47h56M160 16v36M174 16v36M188 16v36" stroke="#f59e0b" stroke-width="1" opacity=".55"/></g><circle cx="174" cy="34" r="5" fill="#1c1917"/></svg></div>
+              <div class="kpi"><div><b>6 840</b><span>kWh per år</span></div><div><b>9 200 kr</b><span>spart per år</span></div></div>
+              <div class="pay"><span>Tilbakebetalt etter</span><b>11 år</b><span class="tr"><i></i></span></div>
+              <div class="chart"><small>Produksjon per måned</small><div class="bars"><i style="height:12%"></i><i style="height:24%"></i><i style="height:46%"></i><i style="height:70%"></i><i class="hi" style="height:90%"></i><i class="hi" style="height:98%"></i><i class="hi" style="height:94%"></i><i style="height:78%"></i><i style="height:54%"></i><i style="height:30%"></i><i style="height:14%"></i><i style="height:8%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+              <div class="btn">Se hele beregningen</div>
+            </div>
+          </div></div></div>
+        </a>
+        <div class="case-b">
+          <h3>Lønner solceller seg for deg?</h3>
+          <div>
+            <p>Du finner huset ditt på kartet, og appen henter værdata fra Meteorologisk institutt. Så regner den ut hvor mye strøm panelene vil produsere, hvor mye du sparer, og hvor lang tid det tar før anlegget har betalt seg. Vi bygde den som et team på seks i bacheloren, i en MVVM-arkitektur.</p>
+            <span class="stack">Kotlin · Jetpack Compose · Ktor · MVVM · MET API · Google Maps</span>
+            <a class="go" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener">Se koden ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Bursdagstracker -->
       <article>
         <div class="case-h">
           <h2>Bursdagsoversikt</h2><span class="when">React · Supabase · Vercel</span>
@@ -315,7 +375,7 @@ footer a:hover{color:var(--ink)}
         </div>
       </article>
 
-      <!-- 3 Chatbot -->
+      <!-- 4 Chatbot -->
       <article>
         <div class="case-h">
           <h2>AI-chatbot</h2><span class="when">Python · Flask · LLM</span>
@@ -354,7 +414,7 @@ footer a:hover{color:var(--ink)}
         <li><a href="https://github.com/ShahiFtah/Blue-Zone-participant---Event-Driven-Microservices-Workshop" rel="noopener"><span class="n">Event-drevne tjenester</span><span class="d">Mikrotjenester som snakker via hendelser. Telenor Blå sone.</span><span class="tech">TypeScript</span><span class="ar" aria-hidden="true">↗</span></a></li>
         <li><a href="https://github.com/ShahiFtah/Labyrint" rel="noopener"><span class="n">Labyrint-løser</span><span class="d">Finner alle utganger, også i sykliske labyrinter.</span><span class="tech">Java · Rekursjon</span><span class="ar" aria-hidden="true">↗</span></a></li>
         <li><a href="https://github.com/ShahiFtah/Legesystem" rel="noopener"><span class="n">Legesystem</span><span class="d">Legemidler, resepter og leger med reseptkategorier.</span><span class="tech">Java · OOP</span><span class="ar" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/ShahiFtah?tab=repositories" rel="noopener"><span class="n mute">Alle på GitHub</span><span class="d mute">Sunify, Emoji Frenzy og andre.</span><span class="tech"></span><span class="ar" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/ShahiFtah?tab=repositories" rel="noopener"><span class="n mute">Alle på GitHub</span><span class="d mute">Emoji Frenzy, Game of Life og andre.</span><span class="tech"></span><span class="ar" aria-hidden="true">↗</span></a></li>
       </ul>
     </section>
 
@@ -381,7 +441,9 @@ footer a:hover{color:var(--ink)}
         <div>
           <h2 class="lab">Erfaring</h2>
           <ul class="cv">
-            <li class="on"><div><b>Bedriftsrådgiver</b><span class="s">DNB · sommerjobb</span></div><span class="y">2026</span></li>
+            <li class="on"><div><b>Partnerships, frivillig</b><span class="s">Insj UiO · studentinkubator</span></div><span class="y">2026–nå</span></li>
+            <li class="on"><div><b>Prosjektkoordinator, IFI50</b><span class="s">Universitetet i Oslo · deltid</span></div><span class="y">2026–nå</span></li>
+            <li><div><b>Bedriftsrådgiver</b><span class="s">DNB · sommerjobb</span></div><span class="y">2026</span></li>
             <li><div><b>Gruppelærer, IN1020</b><span class="s">Universitetet i Oslo</span></div><span class="y">2023–25</span></li>
             <li><div><b>Medarbeider, deltid</b><span class="s">KIWI Rakkestad</span></div><span class="y">2023–nå</span></li>
             <li><div><b>Sesongarbeider</b><span class="s">Erik Hauge Transport · Nortura</span></div><span class="y">2019–25</span></li>
@@ -391,6 +453,7 @@ footer a:hover{color:var(--ink)}
         <div>
           <h2 class="lab">Utdanning</h2>
           <ul class="cv">
+            <li class="on"><div><b>Gründerskolen, UC Berkeley</b><span class="s">Universitetet i Oslo · San Francisco</span></div><span class="y">2027</span></li>
             <li class="on"><div><b>Master, Entreprenørskap og innovasjon</b><span class="s">Universitetet i Oslo</span></div><span class="y">nå</span></li>
             <li><div><b>Bachelor, Informatikk (PROSA)</b><span class="s">Universitetet i Oslo</span></div><span class="y">2022–26</span></li>
             <li><div><b>Realfag</b><span class="s">Mysen VGS</span></div><span class="y">2019–22</span></li>
@@ -424,6 +487,7 @@ footer a:hover{color:var(--ink)}
   const SCENES = {
     fjord: { sky:['#d6e0e6','#f3efe8'], sun:[860,230,'#fff6e8'], layers:[[290,150,'#c9d3da',11],[360,170,'#adbcc6',5],[430,120,'#8fa2b0',23]], water:['#a9bac4','#e3e9eb',480], mist:[[320,'#f1efea'],null,[470,'#e9eef0']], reflect:true },
     skog:  { sky:['#e4e9df','#f4f2ea'], sun:[300,230,'#fbf8ee'], layers:[[330,70,'#cdd6c4',3],[390,90,'#b2c0a8',17],[460,100,'#94a68b',29],[560,80,'#788c6f',41]], mist:[[370,'#f2f3ec'],[450,'#eef0e8'],[530,'#e9ece2']] },
+    sol:   { sky:['#f5e3c4','#fbf6ec'], sun:[900,190,'#fff0c8'], layers:[[350,90,'#ddd3b6',19],[430,80,'#c3c59e',37],[520,70,'#a3b080',43]], mist:[[390,'#f9f2e3'],[470,'#f2f0e1'],null] },
     kyst:  { sky:['#f1dfcf','#f7efe6'], sun:[640,300,'#fff3e3'], layers:[[390,40,'#cbbfb4',7]], water:['#c7d0cf','#e9e4dc',420], dunes:[[600,60,'#e7d4c0',13],[680,50,'#dcc4ab',31]], mist:[[410,'#f6eee6']] }
   };
   const mkRnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
