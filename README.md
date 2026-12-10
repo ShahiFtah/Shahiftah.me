@@ -18,6 +18,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 ## Filer
 - `index.html` – forsiden (norsk)
 - `en/index.html` – engelsk versjon av forsiden (shahiftah.me/en/). Samme design, bare oversatt tekst – husk å oppdatere begge
-- `favicon.svg`, `Image.png`, `og-image.png` – ikon og forhåndsvisning ved deling (`og-image.svg` er kilden til PNG-en)
+- `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – ikonet (beskåret S) for fane, iPhone og Android
+- `og-image.png` – forhåndsvisning ved deling (`og-image.svg` er kilden til PNG-en)
 - `img/` – bakgrunnsbildene, `verktoy/bakgrunner.py` lager dem på nytt
 - `CNAME`, `robots.txt`, `sitemap.xml` – domene og søkemotorer
