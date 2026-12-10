@@ -5,14 +5,8 @@ kort intro, tre utvalgte prosjekter som «skjermbilder» på tegnede naturflater
 
 **Signatur:** håndsporingen fra fingerdeteksjonsprosjektet — hånden med 21 landemerker følger musa.
 
-## Eldre designkonsepter (fortsatt tilgjengelige)
-
-| Adresse | Konsept |
-|---|---|
-| [?design=tbane](https://shahiftah.me/?design=tbane) | 🚇 T-banelinja – karrieren som stasjoner (trykk **T** 😉) |
-| [?design=tegning](https://shahiftah.me/?design=tegning) | 📐 Byggetegningen – siden som tegningssett |
-| [?design=boot](https://shahiftah.me/?design=boot) | 💻 System-boot – et OS som starter opp |
-| [?design=signal](https://shahiftah.me/?design=signal) | 🟠 Signal – rikere versjon av dagens design |
+## Eldre designkonsepter
+De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den første versjonen ligger nå i [shahiftah.me-arkiv](https://github.com/ShahiFtah/shahiftah.me-arkiv).
 
 ## Teknisk
 - Ren HTML/CSS/JS, ingen byggesteg – hostet på GitHub Pages
@@ -24,6 +18,5 @@ kort intro, tre utvalgte prosjekter som «skjermbilder» på tegnede naturflater
 ## Filer
 - `index.html` – forsiden (norsk)
 - `en/index.html` – engelsk versjon av forsiden (shahiftah.me/en/). Samme design, bare oversatt tekst – husk å oppdatere begge
-- `shahiftah-tbanelinja.html`, `shahiftah-byggetegning.html`, `shahiftah-systemboot.html`, `shahiftah-signal.html` – eldre konsepter
-- `vendor/` – GSAP, ScrollTrigger og Lenis (brukes av de eldre konseptene)
-- `gammel.html` + `certificates.css` – den aller første versjonen
+- `favicon.svg`, `Image.png`, `og-image.png` – ikon og forhåndsvisning ved deling (`og-image.svg` er kilden til PNG-en)
+- `CNAME`, `robots.txt`, `sitemap.xml` – domene og søkemotorer
