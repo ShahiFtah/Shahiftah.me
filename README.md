@@ -10,7 +10,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 
 ## Teknisk
 - Ren HTML/CSS/JS, ingen byggesteg – hostet på GitHub Pages
-- Streng Content-Security-Policy, ingen eksterne bilder. Bakgrunnene bak prosjektene er malt med kode (`verktoy/bakgrunner.py`) og ligger i `img/` som WebP (ca. 90 KB til sammen)
+- Streng Content-Security-Policy, ingen eksterne bilder eller fonter. Fontene (Inter, Space Grotesk, DM Mono) ligger i `fonts/` (fra Fontsource, SIL Open Font License). Bakgrunnene bak prosjektene er malt med kode (`verktoy/bakgrunner.py`) og ligger i `img/` som WebP (ca. 90 KB til sammen)
 - Respekterer `prefers-reduced-motion` og mørk modus
 - Testet med axe (0 brudd), tastatur, mobil ned til 360 px
 - Strukturert data (schema.org Person) for søkemotorer
