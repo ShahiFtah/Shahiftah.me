@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  Hi 👋 Looking at the source?
+  The whole site is open on GitHub: https://github.com/ShahiFtah/Shahiftah.me
+  Plain HTML, CSS and JS – no framework, no build step.
+  Feel free to say hi: shahi55@outlook.com
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -562,6 +568,17 @@ footer a:hover{color:var(--ink)}
   const idle = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
   document.querySelectorAll('.scene').forEach(s => idle.observe(s));
 }
+</script>
+<script>
+try {
+  console.log(
+    "%cHi 👋%c\nLooking at the code? It's open here:\n%c→ https://github.com/ShahiFtah/Shahiftah.me%c\n\nPlain HTML, CSS and JS – no framework. Feel free to say hi: shahi55@outlook.com",
+    "font:700 20px/1.4 'Space Grotesk',system-ui,sans-serif",
+    "font:14px/1.6 Inter,system-ui,sans-serif",
+    "font:600 14px/1.6 Inter,system-ui,sans-serif;color:#ff5b14",
+    "font:13px/1.6 Inter,system-ui,sans-serif;color:#6b6b66"
+  );
+} catch (e) {}
 </script>
 </body>
 </html>
