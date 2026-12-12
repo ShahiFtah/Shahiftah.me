@@ -1,7 +1,7 @@
 # shahiftah.me
 
 Personlig portefølje. Forsiden er et rolig, tekst-først design inspirert av Paco Coursey og Emil Kowalski:
-kort intro, tre utvalgte prosjekter som «skjermbilder» på tegnede naturflater, og CV-delen under.
+kort intro, fire utvalgte prosjekter som «skjermbilder» på tegnede naturflater, og CV-delen under.
 
 **Signatur:** håndsporingen fra fingerdeteksjonsprosjektet — hånden med 21 landemerker følger musa.
 
