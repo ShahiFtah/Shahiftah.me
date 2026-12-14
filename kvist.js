@@ -59,7 +59,7 @@
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = 8;
   const minX = Math.min(...xs) - pad, minY = Math.min(...ys) - pad;
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', `${minX} ${minY} ${Math.max(...xs) + pad - minX} ${pad - minY}`);
+  svg.setAttribute('viewBox', `${minX} ${minY} ${Math.max(...xs) + pad - minX} ${-minY}`);
   svg.setAttribute('preserveAspectRatio', 'xMaxYMax meet');
   svg.setAttribute('class', 'kvist'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
 
