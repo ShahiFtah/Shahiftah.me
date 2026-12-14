@@ -14,7 +14,7 @@
   const style = document.createElement('style');
   style.textContent = `
 .contact{position:relative}
-.kvist{position:absolute;right:0;bottom:calc(1px - var(--space));width:clamp(110px,22vw,220px);height:clamp(120px,22vw,240px);color:var(--ink);pointer-events:none;overflow:visible}
+.kvist{position:absolute;right:clamp(16px,5vw,64px);bottom:calc(1px - var(--space));width:clamp(110px,22vw,220px);height:clamp(120px,22vw,240px);color:var(--ink);pointer-events:none;overflow:visible}
 .kvist path{fill:none;stroke:currentColor;stroke-opacity:.72;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden}
 .kvist.grow path{stroke-dashoffset:0;visibility:visible;transition-property:stroke-dashoffset,visibility;transition-timing-function:cubic-bezier(.3,0,.7,1)}
 @media (max-width:560px){.kvist{height:104px;width:78px}.contact p{padding-right:84px}}
