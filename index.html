@@ -250,10 +250,15 @@ h2.lab.gap{margin-top:48px}
 
 .contact{padding-top:var(--space)}
 .contact p{margin:0 0 14px;color:var(--mute)}
-.big{display:inline-flex;align-items:center;gap:14px;max-width:100%;overflow-wrap:anywhere;font:700 clamp(24px,7vw,58px)/1.05 var(--display);letter-spacing:-.04em;border-bottom:3px solid var(--hair);padding-bottom:6px;transition:border-color .25s}
-.big:hover{border-color:var(--sig)}
-.big::after{content:"→";font-weight:500;transition:transform .3s}
-.big:hover::after{transform:translateX(6px)}
+.hei{display:inline-flex;align-items:center;min-height:44px}
+.hei-t{font:500 16px/1.6 var(--font);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--hair);transition:text-decoration-color .25s}
+.hei:hover .hei-t{text-decoration-color:var(--sig)}
+.cmd{font:400 14px/1 var(--mono);color:var(--mute);display:inline-flex;align-items:center;gap:8px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .55s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .55s}
+.cmd b{font-weight:400;color:var(--sig)}
+.hei:hover .cmd,.hei:focus-visible .cmd{max-width:200px;opacity:1;margin-left:14px}
+@media (hover:none){.hei .cmd{max-width:200px;opacity:1;margin-left:14px}}
+.cur{width:7px;height:14px;background:var(--sig);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:var(--space);padding:22px 0 36px;border-top:1px solid var(--hair);font-size:14px;color:var(--mute)}
 footer a:hover{color:var(--ink)}
 
@@ -489,8 +494,7 @@ footer a:hover{color:var(--ink)}
     </section>
 
     <section class="contact" aria-label="Kontakt">
-      <p>Har du en jobb, et prosjekt eller en idé?</p>
-      <a class="big" href="mailto:shahi55@outlook.com">E-post</a>
+      <a class="hei" href="mailto:shahi55@outlook.com" aria-label="Si hei – send meg en e-post"><span class="hei-t">Si hei</span><span class="cmd" aria-hidden="true"><b>$</b> mail shahi<span class="cur"></span></span></a>
     </section>
   </main>
 
