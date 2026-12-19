@@ -9,6 +9,7 @@ kort intro, fire utvalgte prosjekter som «skjermbilder» på tegnede naturflate
 De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den første versjonen ligger nå i [shahiftah.me-arkiv](https://github.com/ShahiFtah/shahiftah.me-arkiv).
 
 ## Teknisk
+- **Spør Shahi:** en liten chat-widget nederst til høyre (`spor-shahi.js`) åpner AI-assistenten min i et panel. Selve assistenten ligger i [spor-shahi](https://github.com/ShahiFtah/spor-shahi) og kjører på Streamlit Community Cloud. Den lastes først når noen åpner panelet. CSP-en tillater bare iframe fra `*.streamlit.app`
 - Ren HTML/CSS/JS, ingen byggesteg – hostet på GitHub Pages
 - Streng Content-Security-Policy, ingen eksterne bilder eller fonter. Fontene (Inter, Space Grotesk, DM Mono) ligger i `fonts/` (fra Fontsource, SIL Open Font License). Bakgrunnene bak prosjektene er malt med kode (`verktoy/bakgrunner.py`) og ligger i `img/` som WebP (ca. 90 KB til sammen)
 - Respekterer `prefers-reduced-motion` og mørk modus
@@ -21,4 +22,5 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 - `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – ikonet (beskåret S) for fane, iPhone og Android
 - `og-image.png` / `og-image-en.png` – bildet som vises når siden deles (norsk og engelsk). `og-image.svg` / `og-image-en.svg` er kildene
 - `img/` – bakgrunnsbildene, `verktoy/bakgrunner.py` lager dem på nytt
+- `spor-shahi.js` – chat-widgeten (norsk og engelsk ut fra `lang` på siden)
 - `CNAME`, `robots.txt`, `sitemap.xml` – domene og søkemotorer
