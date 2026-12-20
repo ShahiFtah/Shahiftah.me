@@ -16,6 +16,7 @@
         title: "Ask Shahi",
         sub: "AI assistant",
         close: "Close",
+        reset: "New chat",
         loading: "Starting the assistant … The first time can take up to a minute.",
         frame: "AI assistant that answers questions about Shahi",
       }
@@ -24,6 +25,7 @@
         title: "Spør Shahi",
         sub: "AI-assistent",
         close: "Lukk",
+        reset: "Ny samtale",
         loading: "Starter assistenten … Første gang kan det ta opptil et minutt.",
         frame: "AI-assistent som svarer på spørsmål om Shahi",
       };
@@ -44,7 +46,12 @@
     ".ss-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--hair)}" +
     ".ss-head h2{margin:0;padding:0;font:500 15px/1.2 var(--display);letter-spacing:-.01em}" +
     ".ss-head p{margin:2px 0 0;padding:0;font:400 11px/1.2 var(--mono);color:var(--mute)}" +
-    ".ss-close{margin-left:auto;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--mute);" +
+    ".ss-reset{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:0;" +
+    "border-radius:8px;background:transparent;color:var(--mute);font:400 12px/1 var(--mono);cursor:pointer}" +
+    ".ss-reset svg{width:14px;height:14px}" +
+    ".ss-reset:hover{color:var(--ink);background:var(--hair)}" +
+    ".ss-reset[hidden]{display:none}" +
+    ".ss-close{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--mute);" +
     "font:400 20px/1 var(--font);cursor:pointer}" +
     ".ss-close:hover{color:var(--ink);background:var(--hair)}" +
     ".ss-body{position:relative;flex:1}" +
@@ -85,27 +92,37 @@
     }, [el("span", { class: "dot", "aria-hidden": "true" }), el("span", { text: text.launch })]);
 
     var close = el("button", { type: "button", class: "ss-close", "aria-label": text.close, text: "×" });
+
+    // «Ny samtale»: laster boten på nytt, som gir en tom samtale.
+    var reset = el("button", { type: "button", class: "ss-reset", title: text.reset, hidden: "" });
+    reset.innerHTML =
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" ' +
+      'stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3h3"/></svg>';
+    reset.appendChild(el("span", { text: text.reset }));
     var body = el("div", { class: "ss-body" });
     var panel = el("div", {
       id: "ss-panel", class: "ss-panel", role: "dialog", "aria-labelledby": "ss-title", hidden: "",
     }, [
       el("div", { class: "ss-head" }, [
         el("div", {}, [el("h2", { id: "ss-title", text: text.title }), el("p", { text: text.sub })]),
+        reset,
         close,
       ]),
       body,
     ]);
 
-    var loaded = false;
+    var frame = null;
+    function loadApp() {
+      body.textContent = "";
+      var wait = el("p", { class: "ss-wait", text: text.loading });
+      frame = el("iframe", { src: appSrc(), title: text.frame, allow: "clipboard-write" });
+      frame.addEventListener("load", function () { wait.remove(); });
+      body.appendChild(wait);
+      body.appendChild(frame);
+      reset.hidden = false;
+    }
     function open() {
-      if (!loaded) {
-        loaded = true;
-        var wait = el("p", { class: "ss-wait", text: text.loading });
-        var frame = el("iframe", { src: appSrc(), title: text.frame, allow: "clipboard-write" });
-        frame.addEventListener("load", function () { wait.remove(); });
-        body.appendChild(wait);
-        body.appendChild(frame);
-      }
+      if (!frame) loadApp();
       panel.hidden = false;
       launch.setAttribute("aria-expanded", "true");
       close.focus();
@@ -118,6 +135,10 @@
 
     launch.addEventListener("click", open);
     close.addEventListener("click", hide);
+    reset.addEventListener("click", function () {
+      loadApp();
+      reset.focus();
+    });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !panel.hidden) hide();
     });
