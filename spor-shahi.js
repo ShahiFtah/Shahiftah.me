@@ -134,6 +134,14 @@
     }
 
     launch.addEventListener("click", open);
+    // «Prøv den nå» i prosjektlista åpner det samme panelet. Uten JS går lenken til appen.
+    document.querySelectorAll("[data-spor-shahi]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        open();
+      });
+    });
     close.addEventListener("click", hide);
     reset.addEventListener("click", function () {
       loadApp();
