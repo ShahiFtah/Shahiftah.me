@@ -31,7 +31,7 @@
 <meta property="og:image:alt" content="Shahi Ftah – navnet fylt med et solnedgangslandskap, der sola er prikken over i-en">
 <meta name="twitter:card" content="summary_large_image">
 <title>Shahi Ftah — Informatiker og masterstudent, UiO</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahi Ayad Ftah","url":"https://shahiftah.me/","jobTitle":"Masterstudent i entreprenørskap og innovasjon","alumniOf":"Universitetet i Oslo","address":{"@type":"PostalAddress","addressLocality":"Oslo","addressCountry":"NO"},"sameAs":["https://github.com/ShahiFtah","https://www.linkedin.com/in/shahiftah/","https://www.credly.com/users/shahi-ftah"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahi Ayad Ftah","url":"https://shahiftah.me/","jobTitle":"Masterstudent i entreprenørskap og innovasjonsledelse","alumniOf":"Universitetet i Oslo","address":{"@type":"PostalAddress","addressLocality":"Oslo","addressCountry":"NO"},"sameAs":["https://github.com/ShahiFtah","https://www.linkedin.com/in/shahiftah/","https://www.credly.com/users/shahi-ftah"]}</script>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Fonter ligger lokalt i /fonts (fra Fontsource, SIL Open Font License) */
@@ -381,8 +381,8 @@ footer a:hover{color:var(--ink)}
               <p class="sub">Administrer og følg opp fødselsdager i organisasjonen</p>
               <div class="stats">
                 <div class="st"><b>5</b><span>REGISTRERTE</span></div>
-                <div class="st"><b>0</b><span>BURSDAGER I DAG</span></div>
-                <div class="st"><b class="bl">24</b><span>DAGER TIL NESTE</span></div>
+                <div class="st"><b id="bt-today">0</b><span>BURSDAGER I DAG</span></div>
+                <div class="st"><b class="bl" id="bt-next">1</b><span>DAGER TIL NESTE</span></div>
               </div>
               <span class="ok">Koblet til Supabase — data lagres i sky</span>
               <div class="bar"><span class="search">⌕ &nbsp;Søk på navn eller avdeling…</span><span class="add">+ Legg til</span></div>
@@ -485,7 +485,7 @@ footer a:hover{color:var(--ink)}
           <h2 class="lab">Utdanning</h2>
           <ul class="cv">
             <li class="on"><div><b>Gründerskolen, UC Berkeley</b><span class="s">Universitetet i Oslo · San Francisco</span></div><span class="y">2027 · kommende</span></li>
-            <li class="on"><div><b>Master, Entreprenørskap og innovasjon</b><span class="s">Universitetet i Oslo</span></div><span class="y">nå</span></li>
+            <li class="on"><div><b>Master, Entreprenørskap og innovasjonsledelse</b><span class="s">Universitetet i Oslo</span></div><span class="y">nå</span></li>
             <li><div><b>Bachelor, Informatikk (PROSA)</b><span class="s">Universitetet i Oslo</span></div><span class="y">2022–26</span></li>
             <li><div><b>Realfag</b><span class="s">Mysen VGS</span></div><span class="y">2019–22</span></li>
           </ul>
@@ -513,15 +513,23 @@ footer a:hover{color:var(--ink)}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ---- Bursdagsrader (oppdiktede personer) ---- */
+  /* ---- Bursdagsrader (oppdiktede personer). Alder og nedtelling regnes ut fra dagens dato ---- */
   const people = [
-    ['Ingrid Solberg','ingrid.solberg@eksempel.no','22. des.','31 år','Markedsføring','24 dager'],
-    ['Jonas Berg','jonas.berg@eksempel.no','1. mars','28 år','Utvikling','93 dager'],
-    ['Amira Haddad','amira.haddad@eksempel.no','4. apr.','26 år','Økonomi','127 dager'],
-    ['Lars Nilsen','lars.nilsen@eksempel.no','15. apr.','45 år','HR','138 dager'],
-    ['Sofie Lien','sofie.lien@eksempel.no','3. okt.','34 år','Salg','309 dager']
+    ['Ingrid Solberg','ingrid.solberg@eksempel.no','22. des.',[1994,12,22],'Markedsføring'],
+    ['Jonas Berg','jonas.berg@eksempel.no','1. mars',[1998,3,1],'Utvikling'],
+    ['Amira Haddad','amira.haddad@eksempel.no','4. apr.',[2000,4,4],'Økonomi'],
+    ['Lars Nilsen','lars.nilsen@eksempel.no','15. apr.',[1981,4,15],'HR'],
+    ['Sofie Lien','sofie.lien@eksempel.no','3. okt.',[1992,10,3],'Salg']
   ];
-  document.getElementById('btrows').innerHTML = people.map(([n,e,d,a,dep,c]) =>
+  const now = new Date(), Y = now.getFullYear(), today = Date.UTC(Y, now.getMonth(), now.getDate());
+  const rows = people.map(([n,e,d,[y,m,day],dep]) => {
+    const passed = Date.UTC(Y, m - 1, day) < today, next = Date.UTC(passed ? Y + 1 : Y, m - 1, day);
+    const left = Math.round((next - today) / 864e5), age = Y - y - (passed || left === 0 ? 0 : 1);
+    return { left, cells: [n, e, d, `${age} år`, dep, left ? `${left} ${left === 1 ? 'dag' : 'dager'}` : 'I dag'] };
+  }).sort((a, b) => a.left - b.left);
+  document.getElementById('bt-today').textContent = rows.filter(r => r.left === 0).length;
+  document.getElementById('bt-next').textContent = rows.find(r => r.left > 0).left;
+  document.getElementById('btrows').innerHTML = rows.map(({ cells: [n,e,d,a,dep,c] }) =>
     `<tr><td><div class="who"><span class="av">${n.split(' ').map(w=>w[0]).join('')}</span><div><div class="nm">${n}</div><div class="em">${e}</div></div></div></td><td><div class="dt">${d}</div><div class="age">${a}</div></td><td>${dep}</td><td class="cd">${c}</td><td><span class="x">×</span></td></tr>`).join('');
 
   /* ---- Skaler «skjermbildene» så de passer flaten ---- */

@@ -382,8 +382,8 @@ footer a:hover{color:var(--ink)}
               <p class="sub">Manage and keep track of birthdays in your organization</p>
               <div class="stats">
                 <div class="st"><b>5</b><span>REGISTERED</span></div>
-                <div class="st"><b>0</b><span>BIRTHDAYS TODAY</span></div>
-                <div class="st"><b class="bl">24</b><span>DAYS UNTIL NEXT</span></div>
+                <div class="st"><b id="bt-today">0</b><span>BIRTHDAYS TODAY</span></div>
+                <div class="st"><b class="bl" id="bt-next">1</b><span>DAYS UNTIL NEXT</span></div>
               </div>
               <span class="ok">Connected to Supabase — data stored in the cloud</span>
               <div class="bar"><span class="search">⌕ &nbsp;Search by name or department…</span><span class="add">+ Add</span></div>
@@ -514,15 +514,23 @@ footer a:hover{color:var(--ink)}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ---- Bursdagsrader (oppdiktede personer) ---- */
+  /* ---- Bursdagsrader (oppdiktede personer). Alder og nedtelling regnes ut fra dagens dato ---- */
   const people = [
-    ['Ingrid Solberg','ingrid.solberg@example.com','22 Dec','31 years','Marketing','24 days'],
-    ['Jonas Berg','jonas.berg@example.com','1 Mar','28 years','Development','93 days'],
-    ['Amira Haddad','amira.haddad@example.com','4 Apr','26 years','Finance','127 days'],
-    ['Lars Nilsen','lars.nilsen@example.com','15 Apr','45 years','HR','138 days'],
-    ['Sofie Lien','sofie.lien@example.com','3 Oct','34 years','Sales','309 days']
+    ['Ingrid Solberg','ingrid.solberg@example.com','22 Dec',[1994,12,22],'Marketing'],
+    ['Jonas Berg','jonas.berg@example.com','1 Mar',[1998,3,1],'Development'],
+    ['Amira Haddad','amira.haddad@example.com','4 Apr',[2000,4,4],'Finance'],
+    ['Lars Nilsen','lars.nilsen@example.com','15 Apr',[1981,4,15],'HR'],
+    ['Sofie Lien','sofie.lien@example.com','3 Oct',[1992,10,3],'Sales']
   ];
-  document.getElementById('btrows').innerHTML = people.map(([n,e,d,a,dep,c]) =>
+  const now = new Date(), Y = now.getFullYear(), today = Date.UTC(Y, now.getMonth(), now.getDate());
+  const rows = people.map(([n,e,d,[y,m,day],dep]) => {
+    const passed = Date.UTC(Y, m - 1, day) < today, next = Date.UTC(passed ? Y + 1 : Y, m - 1, day);
+    const left = Math.round((next - today) / 864e5), age = Y - y - (passed || left === 0 ? 0 : 1);
+    return { left, cells: [n, e, d, `${age} years`, dep, left ? `${left} ${left === 1 ? 'day' : 'days'}` : 'Today'] };
+  }).sort((a, b) => a.left - b.left);
+  document.getElementById('bt-today').textContent = rows.filter(r => r.left === 0).length;
+  document.getElementById('bt-next').textContent = rows.find(r => r.left > 0).left;
+  document.getElementById('btrows').innerHTML = rows.map(({ cells: [n,e,d,a,dep,c] }) =>
     `<tr><td><div class="who"><span class="av">${n.split(' ').map(w=>w[0]).join('')}</span><div><div class="nm">${n}</div><div class="em">${e}</div></div></div></td><td><div class="dt">${d}</div><div class="age">${a}</div></td><td>${dep}</td><td class="cd">${c}</td><td><span class="x">×</span></td></tr>`).join('');
 
   /* ---- Skaler «skjermbildene» så de passer flaten ---- */
