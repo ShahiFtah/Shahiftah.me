@@ -3,7 +3,7 @@
 Personlig portefølje. Forsiden er et rolig, tekst-først design inspirert av Paco Coursey og Emil Kowalski:
 kort intro, fire utvalgte prosjekter som «skjermbilder» på tegnede naturflater, og CV-delen under.
 
-**Signatur:** håndsporingen fra fingerdeteksjonsprosjektet — hånden med 21 landemerker følger musa.
+**Signatur:** håndsporingen fra fingerdeteksjonsprosjektet — hånden med 21 landemerker følger musa, og på toppen kan man tegne på navnet med den (`topp.js`).
 
 ## Eldre designkonsepter
 De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den første versjonen ligger nå i [shahiftah.me-arkiv](https://github.com/ShahiFtah/shahiftah.me-arkiv).
@@ -11,7 +11,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 ## Teknisk
 - **Spør Shahi:** en liten chat-widget nederst til høyre (`spor-shahi.js`) åpner AI-assistenten min i et panel. Selve assistenten ligger i [spor-shahi](https://github.com/ShahiFtah/spor-shahi) og kjører på Streamlit Community Cloud. Den lastes først når noen åpner panelet. CSP-en tillater bare iframe fra `*.streamlit.app`
 - Ren HTML/CSS/JS, ingen byggesteg – hostet på GitHub Pages
-- Streng Content-Security-Policy, ingen eksterne bilder eller fonter. Fontene (Inter, Space Grotesk, DM Mono) ligger i `fonts/` (fra Fontsource, SIL Open Font License). Bakgrunnene bak prosjektene er malt med kode (`verktoy/bakgrunner.py`) og ligger i `img/` som WebP (ca. 90 KB til sammen)
+- Streng Content-Security-Policy, ingen eksterne bilder eller fonter. Fontene (Inter, Space Grotesk, DM Mono, og Young Serif bare i toppen) ligger i `fonts/` (fra Fontsource, SIL Open Font License). Bakgrunnene bak prosjektene er malt med kode (`verktoy/bakgrunner.py`) og ligger i `img/` som WebP (ca. 90 KB til sammen)
 - Respekterer `prefers-reduced-motion` og mørk modus
 - Testet med axe (0 brudd), tastatur, mobil ned til 360 px
 - Strukturert data (schema.org Person) for søkemotorer
