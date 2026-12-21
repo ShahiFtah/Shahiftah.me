@@ -3,7 +3,7 @@
 Personlig portefølje. Forsiden er et rolig, tekst-først design inspirert av Paco Coursey og Emil Kowalski:
 kort intro, fire utvalgte prosjekter som «skjermbilder» på tegnede naturflater, og CV-delen under.
 
-**Signatur:** håndsporingen fra fingerdeteksjonsprosjektet — hånden med 21 landemerker følger musa, og på toppen kan man tegne på navnet med den (`topp.js`).
+**Signatur:** håndsporingen fra fingerdeteksjonsprosjektet — hånden med 21 landemerker følger musa, og på toppen kan man tegne på navnet med den (`topp.js`). Hilsenen går én runde på de fem språkene mine når siden åpnes.
 
 ## Eldre designkonsepter
 De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den første versjonen ligger nå i [shahiftah.me-arkiv](https://github.com/ShahiFtah/shahiftah.me-arkiv).
