@@ -264,6 +264,11 @@ h2.lab{font:500 14px/1 var(--font);color:var(--mute);margin:0 0 22px}
 h2.lab.gap{margin-top:48px}
 .certline .link{color:var(--ink);white-space:nowrap}
 
+.pause{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:18px;padding:0 18px 0 14px;border:1px solid var(--hair);border-radius:22px;background:none;color:var(--ink);font:500 15px var(--font);cursor:pointer;transition:border-color .2s}
+.pause i{width:11px;height:11px;border-radius:50%;background:var(--sig)}
+.pause:hover{border-color:var(--sig)}.pause:hover i{animation:hopp .5s cubic-bezier(.3,0,.6,1) infinite alternate}
+@keyframes hopp{to{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.pause:hover i{animation:none}}
 .ende{margin-top:0}
 .ende canvas{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(300px,50vh,420px);cursor:crosshair}
 .ende p{margin:8px 0 0;font:400 clamp(20px,2.2vw,26px)/1.4 "Young Serif",Georgia,serif;letter-spacing:-.01em;color:var(--mute)}
@@ -508,6 +513,7 @@ footer a:hover{color:var(--ink)}
           </ul>
           <h2 class="lab gap">Sertifiseringer</h2>
           <p class="certline"><b>10 kurs</b> fra blant annet University of Helsinki, Telenor, IBM, Google, OpenAI og NSM, som Elements of AI og Grunnprinsipper for IKT-sikkerhet. <a class="link" href="https://www.credly.com/users/shahi-ftah" rel="noopener">IBM-merkene på Credly ↗</a></p>
+          <button class="pause" type="button" data-spill aria-haspopup="dialog"><i aria-hidden="true"></i>Spill: Prikken over i-en</button>
         </div>
       </div>
     </section>
@@ -614,5 +620,6 @@ try {
   );
 } catch (e) {}
 </script>
+<script>document.addEventListener('click',function l(e){if(!e.target.closest('[data-spill]'))return;document.removeEventListener('click',l);window.spillVent=1;var s=document.createElement('script');s.src='/prikken.js?v=57527f87';document.body.appendChild(s)})</script>
 </body>
 </html>

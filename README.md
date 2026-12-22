@@ -23,6 +23,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 - `deling.png` – bildet som vises når siden deles (norsk og engelsk). `deling.svg` er kilden. `og-image*` er de gamle bildene
 - `img/` – `foto-*.webp` er bakgrunnene i bruk: hav (alleksana, pexels.com/photo/3922944), eng (Роман Раскошный, 29023068), fjell (Ömer Gülen, 21317301), kyst (Lesia Burlachenko, 39499174). `bg-*.webp` er de gamle, laget med `verktoy/bakgrunner.py`
 - `horisont.js` – slutten: sola går ned mens man scroller, og besøkende planter trær (lagres bare i egen nettleser). Endres den, må tallet bak `?v=` byttes
+- `prikken.js` – spillet «Prikken over i-en» under sertifiseringene. Hentes først når noen trykker på knappen (`data-spill`) og bruker fotoene i `img/`. Endres den, må tallet bak `?v=` byttes
 - `topp.js` – tegning og hilsen i toppen. Endres den, må tallet bak `?v=` i begge HTML-filene byttes, så nettlesere henter den nye
 - `spor-shahi.js` – chat-widgeten (norsk og engelsk ut fra `lang` på siden)
 - `CNAME`, `robots.txt`, `sitemap.xml` – domene og søkemotorer
