@@ -21,7 +21,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 - `en/index.html` – engelsk versjon av forsiden (shahiftah.me/en/). Samme design, bare oversatt tekst – husk å oppdatere begge
 - `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – ikonet (beskåret S) for fane, iPhone og Android
 - `deling.png` – bildet som vises når siden deles (norsk og engelsk). `deling.svg` er kilden. `og-image*` er de gamle bildene
-- `img/` – `foto-*.webp` er bakgrunnene i bruk: hav (alleksana, pexels.com/photo/3922944), eng (Роман Раскошный, 29023068), fjell (Ömer Gülen, 21317301), kyst (Lesia Burlachenko, 39499174). `bg-*.webp` er de gamle, laget med `verktoy/bakgrunner.py`
+- `img/` – bakgrunnene bak prosjektene, fra Pexels: `foto-fjord` (pexels.com/photo/35918800), `foto-eng` (Роман Раскошный, 29023068), `foto-lofoten` (13555025), `foto-skumring` (39499280). Spillet bruker `foto-hav` (alleksana, 3922944), `foto-fjell` (Ömer Gülen, 21317301), `foto-kyst` (Lesia Burlachenko, 39499174) og `foto-eng`. `bg-*.webp` er de gamle, laget med `verktoy/bakgrunner.py`
 - `horisont.js` – slutten: sola går ned mens man scroller, og besøkende planter trær (lagres bare i egen nettleser). Endres den, må tallet bak `?v=` byttes
 - `prikken.js` – spillet «Prikken over i-en» under sertifiseringene. Hentes først når noen trykker på knappen (`data-spill`) og bruker fotoene i `img/`. Endres den, må tallet bak `?v=` byttes
 - `topp.js` – tegning og hilsen i toppen. Endres den, må tallet bak `?v=` i begge HTML-filene byttes, så nettlesere henter den nye
