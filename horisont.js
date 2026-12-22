@@ -6,7 +6,7 @@
 */
 function horisont(canvas, opt) {
   const c = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const KEY = 'kvister', MAX = 24, GROUND = .86;
+  const KEY = 'kvister', MAX = 24, GROUND = .95;
   let W = 0, H = 0, sun = 0, sunTo = 0, wind = 0, gust = 0, raf = 0, last = 0, awake = false, mx = null, twigs = [];
 
   const random = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -53,7 +53,7 @@ function horisont(canvas, opt) {
     const css = getComputedStyle(canvas), g = Math.round(H * GROUND) + .5, dark = opt.dark();
     const ink = css.getPropertyValue('--ink').trim() || '#111110', sig = css.getPropertyValue('--sig').trim() || '#ff5b14';
     c.clearRect(0, 0, W, H);
-    const R = Math.min(170, W * (W < 600 ? .27 : .17), H * .27), sx = W * (W < 600 ? .64 : .66), sy = g - R * 1.75 + sun * R * 1.75;
+    const R = Math.min(170, W * (W < 600 ? .27 : .17), H * .36), sx = W * (W < 600 ? .64 : .66), sy = g - R * 1.75 + sun * R * 1.75;
     c.save(); c.beginPath(); c.rect(0, 0, W, g); c.clip();
     c.beginPath(); c.arc(sx, sy, R, 0, 7); c.fillStyle = dark ? '#ecebe4' : sig; c.fill(); c.restore();
     c.strokeStyle = ink; c.lineCap = c.lineJoin = 'round';
@@ -96,12 +96,12 @@ function horisont(canvas, opt) {
 
   let old = [];
   try { old = JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) {}
-  for (const [x, h, s, w] of [[.17, .62, 41, .2], [.235, .34, 7, .9], [.72, .46, 23, 1.5]]) add(x, h, s, w);
+  for (const [x, h, s, w] of [[.17, .78, 41, .2], [.235, .42, 7, .9], [.72, .56, 23, 1.5]]) add(x, h, s, w);
   if (Array.isArray(old)) for (const o of old.slice(-MAX)) if (Array.isArray(o) && o.every(Number.isFinite)) { add(o[0], o[1], o[2], 0); twigs[twigs.length - 1].mine = true; twigs[twigs.length - 1].age = 99; }
 
   canvas.addEventListener('click', e => {
     const r = canvas.getBoundingClientRect(), y = (e.clientY - r.top) / r.height;
-    plant((e.clientX - r.left) / r.width, Math.min(.74, Math.max(.16, (GROUND - y) * H / Math.min(H, W * .95) / .92)));
+    plant((e.clientX - r.left) / r.width, Math.min(.82, Math.max(.16, (GROUND - y) * H / Math.min(H, W * .95) / .92)));
   });
   canvas.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch' || still.matches) return;
