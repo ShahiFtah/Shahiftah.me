@@ -22,7 +22,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 - `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – ikonet (beskåret S) for fane, iPhone og Android
 - `deling.png` – bildet som vises når siden deles (norsk og engelsk). `deling.svg` er kilden. `og-image*` er de gamle bildene
 - `img/` – bakgrunnsbildene, `verktoy/bakgrunner.py` lager dem på nytt
-- `horisont.js` – slutten: sola går ned mens man scroller, og besøkende planter kvister (lagres bare i egen nettleser). Endres den, må tallet bak `?v=` byttes
+- `horisont.js` – slutten: sola går ned mens man scroller, og besøkende planter trær (lagres bare i egen nettleser). Endres den, må tallet bak `?v=` byttes
 - `topp.js` – tegning og hilsen i toppen. Endres den, må tallet bak `?v=` i begge HTML-filene byttes, så nettlesere henter den nye
 - `spor-shahi.js` – chat-widgeten (norsk og engelsk ut fra `lang` på siden)
 - `CNAME`, `robots.txt`, `sitemap.xml` – domene og søkemotorer
