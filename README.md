@@ -11,7 +11,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 ## Teknisk
 - **Spør Shahi:** en liten chat-widget nederst til høyre (`spor-shahi.js`) åpner AI-assistenten min i et panel. Selve assistenten ligger i [spor-shahi](https://github.com/ShahiFtah/spor-shahi) og kjører på Streamlit Community Cloud. Den lastes først når noen åpner panelet. CSP-en tillater bare iframe fra `*.streamlit.app`
 - Ren HTML/CSS/JS, ingen byggesteg – hostet på GitHub Pages
-- Streng Content-Security-Policy, ingen eksterne bilder eller fonter. Fontene (Inter, Space Grotesk, DM Mono, og Young Serif bare i toppen) ligger i `fonts/` (fra Fontsource, SIL Open Font License). Bakgrunnene bak prosjektene er malt med kode (`verktoy/bakgrunner.py`) og ligger i `img/` som WebP (ca. 90 KB til sammen)
+- Streng Content-Security-Policy, ingen eksterne bilder eller fonter. Fontene (Inter, Space Grotesk, DM Mono, og Young Serif bare i toppen) ligger i `fonts/` (fra Fontsource, SIL Open Font License). Bakgrunnene bak prosjektene er foto fra Pexels (gratis å bruke, lysnet og dempet), lagret i `img/foto-*.webp`
 - Respekterer `prefers-reduced-motion` og mørk modus
 - Testet med axe (0 brudd), tastatur, mobil ned til 360 px
 - Strukturert data (schema.org Person) for søkemotorer
@@ -21,7 +21,7 @@ De gamle konseptene (T-banelinja, Byggetegningen, System-boot, Signal) og den f�
 - `en/index.html` – engelsk versjon av forsiden (shahiftah.me/en/). Samme design, bare oversatt tekst – husk å oppdatere begge
 - `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` – ikonet (beskåret S) for fane, iPhone og Android
 - `deling.png` – bildet som vises når siden deles (norsk og engelsk). `deling.svg` er kilden. `og-image*` er de gamle bildene
-- `img/` – bakgrunnsbildene, `verktoy/bakgrunner.py` lager dem på nytt
+- `img/` – `foto-*.webp` er bakgrunnene i bruk: hav (alleksana, pexels.com/photo/3922944), eng (Роман Раскошный, 29023068), fjell (Ömer Gülen, 21317301), kyst (Lesia Burlachenko, 39499174). `bg-*.webp` er de gamle, laget med `verktoy/bakgrunner.py`
 - `horisont.js` – slutten: sola går ned mens man scroller, og besøkende planter trær (lagres bare i egen nettleser). Endres den, må tallet bak `?v=` byttes
 - `topp.js` – tegning og hilsen i toppen. Endres den, må tallet bak `?v=` i begge HTML-filene byttes, så nettlesere henter den nye
 - `spor-shahi.js` – chat-widgeten (norsk og engelsk ut fra `lang` på siden)
