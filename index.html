@@ -128,18 +128,15 @@ article{scroll-margin-top:32px}
 .tag{font:400 11px var(--mono);color:var(--sig-ink);border:1px solid currentColor;border-radius:6px;padding:1px 6px}
 .case-h p{margin:2px 0 0;color:var(--mute);flex:0 0 100%}
 
-.scene{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;isolation:isolate}
-.scene>.bgart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .scene>.bgart{filter:brightness(.82) saturate(.9)}}
-:root[data-theme=dark] .scene>.bgart{filter:brightness(.82) saturate(.9)}
-.scene .stage{position:absolute;inset:0;display:grid;place-items:center;padding:8% 15%}
-.scene .stage.roomy{padding:13% 25% 15%}
-.shot{position:relative;width:100%}
+.bilde{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;isolation:isolate}
+.bilde{display:block}.bilde img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.stage{position:absolute;inset:12.8% 15%;display:grid;place-items:center}
+.luft .stage{inset:20.8% 25% 23.5%}
+.shot{position:relative}
 .shot>.inner{position:absolute;left:0;top:0;transform-origin:0 0}
 .win{border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(20,30,40,.08),0 30px 80px -20px rgba(20,30,40,.35)}
-.scene:hover .win{transform:translateY(-3px)}
-.win{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .win{box-shadow:0 0 0 1px rgba(170,195,255,.12),0 40px 90px -20px #000}:root:not([data-theme=light]) .su .map{filter:brightness(.62) contrast(1.15) sepia(.25)}}
+:root[data-theme=dark] .win{box-shadow:0 0 0 1px rgba(170,195,255,.12),0 40px 90px -20px #000}:root[data-theme=dark] .su .map{filter:brightness(.62) contrast(1.15) sepia(.25)}
 .case-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:20px}
 .case-b h3{font:700 22px/1.2 var(--display);letter-spacing:-.03em;margin:0}
 .case-b p{margin:0;color:var(--mute);max-width:52ch}
@@ -147,98 +144,100 @@ article{scroll-margin-top:32px}
 .case-b .go{display:inline-flex;gap:6px;margin-top:14px;font-size:15px;color:var(--ink);border-bottom:1px solid var(--hair);transition:border-color .2s}
 .case-b .go:hover{border-color:var(--sig)}
 
-/* Bursdagsoversikt – gjenskapt med oppdiktede data */
-.bt{width:760px;background:#f4f5f7;color:#1f2433;font:400 14px/1.4 "Inter",system-ui,sans-serif;padding:34px 40px 28px}
+.case{--ut:cubic-bezier(.16,1,.3,1)}
+/* Bursdagsoversikt, gjenskapt med oppdiktede data */
+.bt{--k:light-dark(#fff,#141c30);--l:light-dark(#e3e6ec,#26314c);--m:light-dark(#5c6373,#97a3bd);--b:light-dark(#1d4ed8,#8fb0ff);width:760px;background:light-dark(#f4f5f7,#0d1425);color:light-dark(#1f2433,#e6ebf7);font:400 14px/1.4 var(--font);padding:34px 40px 28px;position:relative}
 .bt .hd{display:flex;align-items:center;gap:16px}
 .bt .logo{width:44px;height:44px;border-radius:10px;background:#1d4ed8;display:grid;place-items:center}
 .bt .logo i{width:18px;height:22px;border-radius:3px;background:#fde7c4;border:2px solid #fff;position:relative}
 .bt .logo i::before{content:"";position:absolute;left:3px;right:3px;top:5px;height:2px;background:#c9a57a;box-shadow:0 5px 0 #c9a57a,0 10px 0 #c9a57a}
-.bt .h4{font:700 26px/1.1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
-.bt .sub{color:#646b7a;margin:6px 0 0 60px;font-size:13px}
+.bt .h4{font:700 26px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.bt .sub{color:var(--m);margin:6px 0 0 60px;font-size:13px}
 .bt .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.bt .st{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:16px 18px}
+.bt .st{background:var(--k);border:1px solid var(--l);border-radius:12px;padding:16px 18px}
 .bt .st b{display:block;font:700 26px/1 Georgia,"Times New Roman",serif}
-.bt .st b.bl{color:#1d4ed8}
-.bt .st span{display:block;margin-top:10px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#646b7a}
-.bt .ok{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 12px;border-radius:8px;background:#ecfdf3;border:1px solid #a7e8c2;color:#166534;font-size:12.5px}
+.bt .st b.bl{color:var(--b)}
+.bt .st span{display:block;margin-top:10px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--m)}
+.bt .ok{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 12px;border-radius:8px;background:light-dark(#ecfdf3,#0f2a22);border:1px solid light-dark(#a7e8c2,#1f5a43);color:light-dark(#166534,#86e2b0);font-size:12.5px}
 .bt .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
 .bt .bar{display:flex;gap:10px;margin-top:16px}
-.bt .search{flex:1;background:#fff;border:1px solid #e3e6ec;border-radius:10px;padding:10px 14px;color:#6f7685;font-size:13px}
+.bt .search{flex:1;background:var(--k);border:1px solid var(--l);border-radius:10px;padding:10px 14px;color:var(--m);font-size:13px}
 .bt .add{background:#1d4ed8;color:#fff;border-radius:10px;padding:10px 18px;font-weight:600;font-size:13px}
-.bt table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;background:#fff;border:1px solid #e3e6ec;border-radius:12px;overflow:hidden}
-.bt th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#646b7a;padding:11px 16px;background:#f8f9fb;border-bottom:1px solid #e3e6ec}
-.bt td{padding:10px 16px;border-bottom:1px solid #eef0f4;vertical-align:middle}
+.bt table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px;background:var(--k);border:1px solid var(--l);border-radius:12px;overflow:hidden}
+.bt th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--m);padding:11px 16px;background:light-dark(#f8f9fb,#111a2e);border-bottom:1px solid var(--l)}
+.bt td{padding:10px 16px;border-bottom:1px solid var(--l);vertical-align:middle}
 .bt tr:last-child td{border-bottom:0}
 .bt .who{display:flex;align-items:center;gap:12px}
-.bt .av{width:32px;height:32px;border-radius:50%;background:#eef3ff;border:1px solid #c9d7fb;color:#1d4ed8;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
-.bt .nm{font-weight:600;font-size:13.5px}.bt .em{color:#646b7a;font-size:11.5px}
-.bt .dt{font-size:13px}.bt .age{color:#646b7a;font-size:11.5px}
-.bt .cd{color:#646b7a;font-size:12px;font-weight:600}
-.bt .x{width:26px;height:26px;border:1px solid #e3e6ec;border-radius:7px;display:grid;place-items:center;color:#6f7685;font-size:12px}
-.bt .foot{color:#646b7a;font-size:12px;margin-top:10px}
+.bt .av{width:32px;height:32px;border-radius:50%;background:light-dark(#eef3ff,#1b2a4d);border:1px solid light-dark(#c9d7fb,#33477a);color:var(--b);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.bt .nm{font-weight:600;font-size:13.5px}.bt .em,.bt .age{color:var(--m);font-size:11.5px}
+.bt .dt{font-size:13px}.bt .cd{color:var(--m);font-size:12px;font-weight:600}
+.bt .x{width:26px;height:26px;border:1px solid var(--l);border-radius:7px;display:grid;place-items:center;color:var(--m);font-size:12px}
+.bt .foot{color:var(--m);font-size:12px;margin:10px 0 0}
+.bt tbody tr{transition:opacity .6s,transform .9s var(--ut);transition-delay:calc(var(--i)*90ms + .25s)}
+.js .flate:not(.on) .bt tbody tr{opacity:0;transform:translateY(24px)}
 
-
-/* Sunify – solcelleapp, gjenskapt med oppdiktede tall */
-.win.su{border-radius:30px}
-.su{width:340px;background:#fff;color:#1c1917;font:400 14px/1.4 "Inter",system-ui,sans-serif;padding:14px 18px 20px}
-.su .sb{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#44403c;padding:0 4px 10px}
+/* Sunify, gjenskapt med oppdiktede tall */
+.win.su{border-radius:34px}
+.su{--l:light-dark(#e7e5e4,#38322a);--m:light-dark(#6f6963,#b5aa9b);--k:light-dark(#f5f5f4,#29241e);width:340px;background:light-dark(#fff,#1b1814);color:light-dark(#1c1917,#f6efe4);font:400 14px/1.4 var(--font);padding:14px 18px 20px}
+.su .sb{display:flex;justify-content:space-between;font-size:11px;font-weight:600;padding:0 4px 10px}
 .su .ap{display:flex;align-items:center;gap:10px}
-.su .lg{width:30px;height:30px;border-radius:9px;background:#fef3c7;display:grid;place-items:center}
+.su .lg{width:30px;height:30px;border-radius:9px;background:light-dark(#fef3c7,#40310f);display:grid;place-items:center}
 .su .lg i{width:13px;height:13px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.25)}
-.su .ap b{font:700 18px/1 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
-.su .addr{margin-top:12px;background:#f5f5f4;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#57534e}
-.su .map{margin-top:10px;height:118px;border-radius:12px;overflow:hidden;background:#eceae4}
+.su .ap b{font:700 18px/1 var(--font);letter-spacing:-.02em}
+.su .addr{margin-top:12px;background:var(--k);border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--m)}
+.su .map{margin-top:10px;height:118px;border-radius:12px;overflow:hidden}
 .su .map svg{display:block;width:100%;height:100%}
 .su .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.su .kpi div{border:1px solid #e7e5e4;border-radius:12px;padding:10px 12px}
-.su .kpi b{display:block;font:700 19px/1.1 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
-.su .kpi span{font-size:11px;color:#78716c}
-.su .pay{margin-top:8px;border:1px solid #e7e5e4;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:11.5px;color:#78716c}
-.su .pay b{font-size:14px;color:#1c1917}
-.su .pay .tr{flex:0 0 100%;height:6px;border-radius:3px;background:#f5f5f4;margin-top:8px;overflow:hidden}
-.su .pay .tr i{display:block;height:100%;width:42%;border-radius:3px;background:#f59e0b}
-.su .chart{margin-top:12px}
-.su .chart small{font-size:11px;color:#78716c}
+.su .kpi div,.su .pay{border:1px solid var(--l);border-radius:12px;padding:10px 12px}
+.su .kpi b{display:block;font:700 19px/1.1 var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.su .kpi span{font-size:11px;color:var(--m)}
+.su .pay{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--m)}
+.su .pay b{font-size:14px;color:light-dark(#1c1917,#f6efe4)}
+.su .pay .tr{flex:0 0 100%;height:6px;border-radius:3px;background:var(--k);margin-top:8px;overflow:hidden}
+.su .pay .tr i{display:block;height:100%;width:42%;border-radius:3px;background:#f59e0b;transform-origin:0 0;transition:transform 1.6s var(--ut) .3s}
+.su .chart{margin-top:12px}.su .chart small{font-size:11px;color:var(--m)}
 .su .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:74px;margin-top:6px}
-.su .bars i{display:block;border-radius:3px 3px 1px 1px;background:#fcd34d}
+.su .bars i{display:block;border-radius:3px 3px 1px 1px;background:light-dark(#fcd34d,#a87a1c);transform-origin:0 100%;transition:transform 1.1s var(--ut);transition-delay:calc(var(--i)*55ms + .2s)}
 .su .bars i.hi{background:#f59e0b}
-.su .mo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:4px;font-size:9px;color:#a8a29e;text-align:center}
-.su .btn{margin-top:14px;background:#1c1917;color:#fff;border-radius:12px;padding:11px;text-align:center;font-weight:600;font-size:13px}
+.js .flate:not(.on) .su .bars i{transform:scaleY(0)}.js .flate:not(.on) .su .tr i{transform:scaleX(0)}
+.su .mo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:4px;font-size:9px;color:var(--m);text-align:center}
+.su .btn{margin-top:14px;background:light-dark(#1c1917,#f59e0b);color:light-dark(#fff,#1c1408);border-radius:12px;padding:11px;text-align:center;font-weight:600;font-size:13px}
 
 /* Chat */
-.ch{width:600px;background:#fff;color:#16181d;font:400 14px/1.45 "Inter",system-ui,sans-serif}
-.ch .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #eceef1}
-.ch .bot{width:32px;height:32px;border-radius:50%;background:#16181d;display:grid;place-items:center}
+.ch{--l:light-dark(#eceef1,#25304a);--m:light-dark(#5c6373,#97a3bd);width:600px;background:light-dark(#fff,#111a2d);color:light-dark(#16181d,#e9edf6);font:400 15px/1.45 var(--font)}
+.ch .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--l)}
+.ch .bot{width:32px;height:32px;border-radius:50%;background:light-dark(#16181d,#e9edf6);display:grid;place-items:center}
 .ch .bot i{width:10px;height:10px;border-radius:50%;background:#ff5b14}
-.ch .hd b{display:block;font-size:14px}.ch .hd small{color:#646b7a;font-size:12px}
-.ch .hd .on{margin-left:auto;display:flex;align-items:center;gap:6px;color:#15803d;font-size:12px}
+.ch .hd b{display:block;font-size:14px}.ch .hd small{color:var(--m);font-size:12px}
+.ch .hd .on{margin-left:auto;display:flex;align-items:center;gap:6px;color:light-dark(#15803d,#86e2b0);font-size:12px}
 .ch .hd .on::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
-.ch .body{padding:20px 18px 6px;display:flex;flex-direction:column;gap:10px;background:#fbfbfc}
-.ch .m{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14px}
-.ch .me{align-self:flex-end;background:#16181d;color:#fff;border-bottom-right-radius:5px}
-.ch .ai{align-self:flex-start;background:#eef0f3;border-bottom-left-radius:5px}
-.ch .typing{display:inline-flex;gap:4px;padding:3px 0}.ch .typing i{width:7px;height:7px;border-radius:50%;background:#6f7685;animation:tp 1.2s infinite}
+.ch .body{height:290px;padding:20px 18px 6px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:light-dark(#fbfbfc,#0d1425);overflow:hidden}
+.ch .m{max-width:80%;padding:10px 14px;border-radius:16px}
+.ch .m.ny{animation:inn .6s var(--ut)}@keyframes inn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.ch .me{align-self:flex-end;background:light-dark(#16181d,#e9edf6);color:light-dark(#fff,#111a2d);border-bottom-right-radius:5px}
+.ch .ai{align-self:flex-start;background:light-dark(#eef0f3,#1c2740);border-bottom-left-radius:5px}
+.ch .typing{display:inline-flex;gap:4px;padding:5px 0}.ch .typing i{width:7px;height:7px;border-radius:50%;background:var(--m);animation:tp 1.2s infinite}
 .ch .typing i:nth-child(2){animation-delay:.15s}.ch .typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{30%{transform:translateY(-3px);opacity:1}0%,60%,100%{opacity:.35}}
-.ch .in{display:flex;gap:10px;align-items:center;padding:12px 18px 16px;background:#fbfbfc}
-.ch .in span{flex:1;border:1px solid #e2e5ea;background:#fff;border-radius:12px;padding:10px 14px;color:#6f7685;font-size:13px}
-.ch .in i{width:36px;height:36px;border-radius:10px;background:#ff5b14;display:grid;place-items:center;color:#111;font-style:normal;font-weight:700}
+.ch .in{display:flex;gap:10px;align-items:center;padding:12px 18px 16px;background:light-dark(#fbfbfc,#0d1425)}
+.ch .in span{flex:1;border:1px solid var(--l);background:light-dark(#fff,#141c30);border-radius:12px;padding:10px 14px;color:var(--m);font-size:14px}
+.ch .in i{width:38px;height:38px;border-radius:10px;background:#ff5b14;display:grid;place-items:center;color:#111;font-style:normal;font-weight:700}
 
 /* Kamera */
-.cam{width:720px;background:#0b0c0a;color:#f0f0eb}
-.cam .hd{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#151614;border-bottom:1px solid rgba(255,255,255,.06);font:400 12px var(--mono);color:rgba(240,240,235,.55)}
-.cam .hd i{width:10px;height:10px;border-radius:50%;background:#3a3b38}
-.cam .hd span{margin-left:auto;color:#ff5b14}
-.cam .view{position:relative;height:420px;background-image:radial-gradient(70% 90% at 65% 30%,rgba(255,91,20,.14),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px}
+#scene-hand{cursor:grab;touch-action:pan-y}#scene-hand:active{cursor:grabbing}
+.cam{width:720px;background:#0b0f18;color:#eef1f8;user-select:none;-webkit-user-select:none}
+.cam .hd{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#141926;border-bottom:1px solid rgba(255,255,255,.07);font:400 12px var(--mono);color:rgba(238,241,248,.65)}
+.cam .hd i{width:10px;height:10px;border-radius:50%;background:#394156}
+.cam .hd span{margin-left:auto;color:#ff8a4f}
+.cam .view{position:relative;height:460px;background:radial-gradient(70% 90% at 60% 34%,rgba(255,91,20,.16),transparent 62%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
 .cam svg{position:absolute;inset:0;width:100%;height:100%}
-.hand .bone{stroke:rgba(240,240,235,.5);stroke-width:2;stroke-linecap:round}
-.hand .pt{fill:#f0f0eb}.hand .tip{fill:#ff5b14}
-.hand .halo{fill:none;stroke:#ff5b14;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:halo 2.6s ease-out infinite}
-@keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.3);opacity:0}}
-.hand .lab{font:400 11px var(--mono);fill:rgba(240,240,235,.6)}
-.cam .read{position:absolute;left:16px;bottom:14px;font:400 12px var(--mono);color:rgba(240,240,235,.65)}
-.cam .read b{display:block;font:700 20px var(--display);color:#f0f0eb}
-.cam .read.r{left:auto;right:16px;text-align:right}
+.hand .bone{stroke:rgba(238,241,248,.5);stroke-width:2;stroke-linecap:round}
+.hand .pt{fill:#eef1f8}.hand .tip{fill:#ff5b14}
+.hand .halo{fill:none;stroke:#ff5b14;stroke-width:1.5}
+.hand .lab{font:400 11px var(--mono);fill:rgba(238,241,248,.65)}
+.cam .read{position:absolute;left:18px;bottom:16px;font-size:13px;color:rgba(238,241,248,.7)}
+.cam .read b{display:block;font:700 20px/1.6 "Space Grotesk",sans-serif;color:#eef1f8}
+.cam .read.r{left:auto;right:18px;text-align:right}
 
 /* Flere prosjekter */
 section{padding-top:var(--space)}
@@ -278,18 +277,14 @@ h2.lab.gap{margin-top:48px}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;padding:22px 0 88px;font-size:14px;color:var(--mute)}
 footer a:hover{color:var(--ink)}
 
-.scene.off *{animation-play-state:paused!important}
+.off *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:760px){
   .top nav{gap:16px}
   .intro{padding-top:40px}
   :root{--space:80px}
-  .scene{aspect-ratio:4/4.2;border-radius:14px}
-  .scene .stage{padding:8% 6%}
-  .scene .stage.roomy{padding:10% 6%}
-  .scene .stage.phone{place-items:start center;padding:9% 22% 0}
-  .scene .stage.crop{place-items:start center;padding:9% 0 0 7%}
-  .scene .stage.crop .shot{justify-self:start}
+  .bilde{aspect-ratio:4/4.2;border-radius:14px}
+  .stage,.luft .stage{inset:7% 6%}
   .case-h{flex-direction:column;align-items:flex-start;gap:2px}
   .case-h p{margin-top:8px}
   .case-b{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -331,28 +326,27 @@ footer a:hover{color:var(--ink)}
 
     <div class="work">
       <!-- 1 Fingerdeteksjon -->
-      <article id="fingerdeteksjon">
+      <article class="case flate" id="fingerdeteksjon">
         <div class="case-h">
           <h2>Fingerdeteksjon</h2><span class="when">Python · Computer Vision</span>
           <p>Tre små apper som lar deg styre datamaskinen med hånden, via et vanlig webkamera.</p>
         </div>
-        <a class="scene" id="scene-hand" href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img class="bgart" src="/img/foto-fjord.webp" alt="" width="2048" height="1280" loading="eager" decoding="async">
-          <div class="stage roomy"><div class="shot" data-w="720"><div class="inner">
+        <div class="bilde luft" id="scene-hand"><picture><source srcset="/img/natt-fjord.webp" media="(prefers-color-scheme: dark)"><img src="/img/foto-fjord.webp" alt="" width="2048" height="1280" loading="lazy" decoding="async"></picture>
+          <div class="stage" aria-hidden="true"><div class="shot" data-w="720"><div class="inner">
             <div class="win cam" aria-hidden="true">
               <div class="hd"><i></i><i></i><i></i>&nbsp;hand_tracker.py<span>● sporer</span></div>
               <div class="view">
-                <svg viewBox="0 0 720 420" aria-hidden="true"><g class="hand" id="hand"></g></svg>
+                <svg viewBox="0 0 720 460" aria-hidden="true"><g class="hand" id="hand"></g></svg>
                 <div class="read">Landemerker<b>21 / 21</b></div>
-                <div class="read r">Gest<b>pinch → klikk</b></div>
+                <div class="read r">Gest<b id="gest">Åpen hånd</b></div>
               </div>
             </div>
           </div></div></div>
-        </a>
+        </div>
         <div class="case-b">
           <h3>Hånden blir en mus</h3>
           <div>
-            <p>MediaPipe finner 21 punkter på hånden i hvert bilde fra kameraet. Med det kan du tegne i lufta med fingertuppen, eller styre musa: knip tommel og pekefinger for å klikke, og åpne hånden for å scrolle. Beveg musa over bildet, så ser du hvordan sporingen følger etter.</p>
+            <p>MediaPipe finner 21 punkter på hånden i hvert bilde fra kameraet. Med det kan du tegne i lufta med fingertuppen, eller styre musa: knip tommel og pekefinger for å klikke, og åpne hånden for å scrolle. Beveg musa over bildet, så følger hånden etter. Trykk, så kniper den.</p>
             <span class="stack">Python · MediaPipe · OpenCV · NumPy</span>
             <a class="go" href="https://github.com/ShahiFtah/finger-detection-projects" rel="noopener">Se koden ↗</a>
           </div>
@@ -360,14 +354,13 @@ footer a:hover{color:var(--ink)}
       </article>
 
       <!-- 2 Sunify -->
-      <article id="sunify">
+      <article class="case flate" id="sunify">
         <div class="case-h">
           <h2>Sunify <span class="tag">team på 6</span></h2><span class="when">Kotlin · Jetpack Compose · Android</span>
           <p>Android-app som regner ut om solcellepaneler lønner seg på taket ditt.</p>
         </div>
-        <a class="scene" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img class="bgart" src="/img/foto-eng.webp" alt="" width="1536" height="960" loading="lazy" decoding="async">
-          <div class="stage phone"><div class="shot" data-w="340" data-crop><div class="inner">
+        <a class="bilde" href="https://github.com/ShahiFtah/Sunify_SolcelleApp" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source srcset="/img/natt-eng.webp" media="(prefers-color-scheme: dark)"><img src="/img/foto-eng.webp" alt="" width="1536" height="960" loading="lazy" decoding="async"></picture>
+          <div class="stage" aria-hidden="true"><div class="shot" data-w="340"><div class="inner">
             <div class="win su" aria-hidden="true">
               <div class="sb"><span>9:41</span><span>● ● ●</span></div>
               <div class="ap"><span class="lg"><i></i></span><b>Sunify</b></div>
@@ -375,7 +368,7 @@ footer a:hover{color:var(--ink)}
               <div class="map"><svg viewBox="0 0 304 118" preserveAspectRatio="xMidYMid slice"><rect width="304" height="118" fill="#eceae4"/><path d="M0 70H304M120 0V118M220 0L250 118" stroke="#fff" stroke-width="9"/><rect x="18" y="14" width="80" height="40" rx="3" fill="#dcd8cf"/><rect x="18" y="84" width="84" height="30" rx="3" fill="#dcd8cf"/><rect x="138" y="84" width="70" height="30" rx="3" fill="#dcd8cf"/><rect x="258" y="84" width="40" height="30" rx="3" fill="#dcd8cf"/><rect x="258" y="10" width="40" height="44" rx="3" fill="#dcd8cf"/><g><rect x="138" y="12" width="72" height="44" rx="3" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/><path d="M146 20h56M146 29h56M146 38h56M146 47h56M160 16v36M174 16v36M188 16v36" stroke="#f59e0b" stroke-width="1" opacity=".55"/></g><circle cx="174" cy="34" r="5" fill="#1c1917"/></svg></div>
               <div class="kpi"><div><b>6 840</b><span>kWh per år</span></div><div><b>9 200 kr</b><span>spart per år</span></div></div>
               <div class="pay"><span>Tilbakebetalt etter</span><b>11 år</b><span class="tr"><i></i></span></div>
-              <div class="chart"><small>Produksjon per måned</small><div class="bars"><i style="height:12%"></i><i style="height:24%"></i><i style="height:46%"></i><i style="height:70%"></i><i class="hi" style="height:90%"></i><i class="hi" style="height:98%"></i><i class="hi" style="height:94%"></i><i style="height:78%"></i><i style="height:54%"></i><i style="height:30%"></i><i style="height:14%"></i><i style="height:8%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
+              <div class="chart"><small>Produksjon per måned</small><div class="bars"><i style="--i:1;height:12%"></i><i style="--i:2;height:24%"></i><i style="--i:3;height:46%"></i><i style="--i:4;height:70%"></i><i class="hi" style="--i:5;height:90%"></i><i class="hi" style="--i:6;height:98%"></i><i class="hi" style="--i:7;height:94%"></i><i style="--i:8;height:78%"></i><i style="--i:9;height:54%"></i><i style="--i:10;height:30%"></i><i style="--i:11;height:14%"></i><i style="--i:12;height:8%"></i></div><div class="mo"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div></div>
               <div class="btn">Se hele beregningen</div>
             </div>
           </div></div></div>
@@ -391,14 +384,13 @@ footer a:hover{color:var(--ink)}
       </article>
 
       <!-- 3 Bursdagstracker -->
-      <article>
+      <article class="case flate" id="bursdag">
         <div class="case-h">
           <h2>Bursdagsoversikt</h2><span class="when">React · Supabase · Vercel</span>
           <p>Fullstack-app som holder oversikt over bursdager og sender gratulasjonen selv.</p>
         </div>
-        <a class="scene" href="https://github.com/ShahiFtah/bursdagstracker" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img class="bgart" src="/img/foto-lofoten.webp" alt="" width="2048" height="1280" loading="lazy" decoding="async">
-          <div class="stage crop"><div class="shot" data-w="760" data-crop><div class="inner">
+        <a class="bilde" href="https://github.com/ShahiFtah/bursdagstracker" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source srcset="/img/natt-lofoten.webp" media="(prefers-color-scheme: dark)"><img src="/img/foto-lofoten.webp" alt="" width="2048" height="1280" loading="lazy" decoding="async"></picture>
+          <div class="stage" aria-hidden="true"><div class="shot" data-w="760"><div class="inner">
             <div class="win bt" aria-hidden="true">
               <div class="hd"><span class="logo"><i></i></span><div class="h4">Bursdagsoversikt</div></div>
               <p class="sub">Administrer og følg opp fødselsdager i organisasjonen</p>
@@ -428,14 +420,13 @@ footer a:hover{color:var(--ink)}
       </article>
 
       <!-- 4 Spør Shahi -->
-      <article>
+      <article class="case flate" id="chat">
         <div class="case-h">
           <h2>Spør Shahi</h2><span class="when">Python · RAG · LLM</span>
           <p>AI-chatbot som svarer på spørsmål om meg, bare fra egne fakta.</p>
         </div>
-        <a class="scene" href="https://spor-shahi.streamlit.app" data-spor-shahi rel="noopener" tabindex="-1" aria-hidden="true">
-          <img class="bgart" src="/img/foto-skumring.webp" alt="" width="2048" height="1280" loading="lazy" decoding="async">
-          <div class="stage"><div class="shot" data-w="600"><div class="inner">
+        <a class="bilde" href="https://spor-shahi.streamlit.app" data-spor-shahi rel="noopener" tabindex="-1" aria-hidden="true"><picture><source srcset="/img/natt-skumring.webp" media="(prefers-color-scheme: dark)"><img src="/img/foto-skumring.webp" alt="" width="2048" height="1280" loading="lazy" decoding="async"></picture>
+          <div class="stage" aria-hidden="true"><div class="shot" data-w="600"><div class="inner">
             <div class="win ch" aria-hidden="true">
               <div class="hd"><span class="bot"><i></i></span><div><b>Spør Shahi</b><small>AI-assistent</small></div><span class="on">Tilkoblet</span></div>
               <div class="body">
@@ -533,78 +524,101 @@ footer a:hover{color:var(--ink)}
 
 <script>
 {
-  const NS = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
+  const root = document.documentElement, en = root.lang.startsWith('en');
+  const $ = (q, n = document) => n.querySelector(q), $$ = (q, n = document) => [...n.querySelectorAll(q)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  root.classList.add('js');
 
   /* ---- Bursdagsrader (oppdiktede personer). Alder og nedtelling regnes ut fra dagens dato ---- */
-  const people = [
-    ['Ingrid Solberg','ingrid.solberg@eksempel.no','22. des.',[1994,12,22],'Markedsføring'],
-    ['Jonas Berg','jonas.berg@eksempel.no','1. mars',[1998,3,1],'Utvikling'],
-    ['Amira Haddad','amira.haddad@eksempel.no','4. apr.',[2000,4,4],'Økonomi'],
-    ['Lars Nilsen','lars.nilsen@eksempel.no','15. apr.',[1981,4,15],'HR'],
-    ['Sofie Lien','sofie.lien@eksempel.no','3. okt.',[1992,10,3],'Salg']
-  ];
+  const dep = en ? ['Marketing', 'Development', 'Finance', 'HR', 'Sales'] : ['Markedsføring', 'Utvikling', 'Økonomi', 'HR', 'Salg'];
+  const folk = [['Ingrid Solberg', 1994, 12, 22], ['Jonas Berg', 1998, 3, 1], ['Amira Haddad', 2000, 4, 4], ['Lars Nilsen', 1981, 4, 15], ['Sofie Lien', 1992, 10, 3]];
   const now = new Date(), Y = now.getFullYear(), today = Date.UTC(Y, now.getMonth(), now.getDate());
-  const rows = people.map(([n,e,d,[y,m,day],dep]) => {
-    const passed = Date.UTC(Y, m - 1, day) < today, next = Date.UTC(passed ? Y + 1 : Y, m - 1, day);
-    const left = Math.round((next - today) / 864e5), age = Y - y - (passed || left === 0 ? 0 : 1);
-    return { left, cells: [n, e, d, `${age} år`, dep, left ? `${left} ${left === 1 ? 'dag' : 'dager'}` : 'I dag'] };
+  const df = new Intl.DateTimeFormat(en ? 'en-GB' : 'nb-NO', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const rows = folk.map(([n, y, m, d], i) => {
+    const passed = Date.UTC(Y, m - 1, d) < today, next = Date.UTC(passed ? Y + 1 : Y, m - 1, d), left = Math.round((next - today) / 864e5);
+    return { n, left, dep: dep[i], date: df.format(next), age: Y - y - (passed || !left ? 0 : 1), mail: n.toLowerCase().replace(' ', '.') + (en ? '@example.com' : '@eksempel.no') };
   }).sort((a, b) => a.left - b.left);
-  document.getElementById('bt-today').textContent = rows.filter(r => r.left === 0).length;
-  document.getElementById('bt-next').textContent = rows.find(r => r.left > 0).left;
-  document.getElementById('btrows').innerHTML = rows.map(({ cells: [n,e,d,a,dep,c] }) =>
-    `<tr><td><div class="who"><span class="av">${n.split(' ').map(w=>w[0]).join('')}</span><div><div class="nm">${n}</div><div class="em">${e}</div></div></div></td><td><div class="dt">${d}</div><div class="age">${a}</div></td><td>${dep}</td><td class="cd">${c}</td><td><span class="x">×</span></td></tr>`).join('');
+  const dager = n => !n ? (en ? 'Today' : 'I dag') : n + (en ? (n === 1 ? ' day' : ' days') : (n === 1 ? ' dag' : ' dager'));
+  $('#bt-today').textContent = rows.filter(r => !r.left).length;
+  $('#bt-next').textContent = rows.find(r => r.left > 0).left;
+  $('#btrows').innerHTML = rows.map((r, i) => `<tr style="--i:${i}"><td><div class="who"><span class="av">${r.n.split(' ').map(w => w[0]).join('')}</span><div><div class="nm">${r.n}</div><div class="em">${r.mail}</div></div></div></td><td><div class="dt">${r.date}</div><div class="age">${r.age} ${en ? 'years' : 'år'}</div></td><td>${r.dep}</td><td class="cd">${dager(r.left)}</td><td><span class="x">×</span></td></tr>`).join('');
 
-  /* ---- Skaler «skjermbildene» så de passer flaten ---- */
-  const shots = [...document.querySelectorAll('.shot')];
+  /* ---- Skaler appvinduene så de passer flaten ---- */
+  const shots = $$('.shot');
   const fit = () => shots.forEach(s => {
-    const inner = s.firstElementChild, w = +s.dataset.w, stage = s.parentElement;
-    const cs = getComputedStyle(stage), aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    inner.style.width = w + 'px';
-    const crop = s.hasAttribute('data-crop') && innerWidth < 760;
-    const k = crop ? Math.min(aw / w, 1) : Math.min(aw / w, ah / inner.offsetHeight, 1);
-    inner.style.transform = `scale(${k})`;
-    s.style.width = (w * k) + 'px'; s.style.height = (inner.offsetHeight * k) + 'px';
+    const inner = s.firstElementChild, w = +s.dataset.w, st = s.parentElement; inner.style.width = w + 'px';
+    const k = Math.min(st.clientWidth / w, st.clientHeight / inner.offsetHeight, 1);
+    inner.style.transform = `scale(${k})`; s.style.width = w * k + 'px'; s.style.height = inner.offsetHeight * k + 'px';
   });
-  const fitRO = new ResizeObserver(fit); document.querySelectorAll('.scene').forEach(n => fitRO.observe(n));
-  document.fonts && document.fonts.ready.then(fit);
-  fit();
+  const ro = new ResizeObserver(fit); $$('.stage').forEach(n => ro.observe(n));
+  document.fonts && document.fonts.ready.then(fit); fit();
 
-  /* ---- Hånden: 21 landemerker, følger musa over bildet ---- */
-  const BASE = [[0,0],[-40,-26],[-76,-60],[-100,-96],[-120,-128],[-36,-124],[-46,-182],[-51,-220],[-55,-254],[0,-134],[0,-200],[0,-242],[0,-280],[36,-126],[43,-184],[47,-220],[51,-250],[68,-108],[83,-152],[91,-180],[98,-206]];
-  const E = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
-  const TIPS = [4,8,12,16,20];
-  const g = document.getElementById('hand');
-  const bones = E.map(() => el('line',{class:'bone'},g));
-  const halos = TIPS.map((_,i) => { const c = el('circle',{class:'halo',r:10},g); c.style.animationDelay = (i*.3)+'s'; return c; });
-  const pts = BASE.map((_,i) => el('circle',{class: TIPS.includes(i) ? 'tip' : 'pt', r: TIPS.includes(i) ? 6.5 : 3.6},g));
-  const labs = TIPS.map(() => el('text',{class:'lab'},g));
-  const W = 720, H = 420, O = [360,392], S = 1.12;
-  let tx = 0, ty = 0, cx = 0, cy = 0, t = 0;
-  const render = () => {
-    const a = cx * .2 + Math.sin(t/1500) * .025, lift = cy * 14 + Math.sin(t/1200) * 3, c = Math.cos(a), s = Math.sin(a);
-    const P = BASE.map(([x,y]) => [O[0] + (x*c - y*s)*S, O[1] + lift + (x*s + y*c)*S]);
-    E.forEach(([p,q],i) => { const l = bones[i]; l.setAttribute('x1',P[p][0]); l.setAttribute('y1',P[p][1]); l.setAttribute('x2',P[q][0]); l.setAttribute('y2',P[q][1]); });
-    P.forEach((p,i) => { pts[i].setAttribute('cx',p[0]); pts[i].setAttribute('cy',p[1]); });
-    TIPS.forEach((k,i) => { const p = P[k]; halos[i].setAttribute('cx',p[0]); halos[i].setAttribute('cy',p[1]);
-      const lb = labs[i]; lb.setAttribute('x', p[0] + (i < 2 ? -14 : 14)); lb.setAttribute('y', p[1] - 12); lb.setAttribute('text-anchor', i < 2 ? 'end' : 'start');
-      lb.textContent = `${(p[0]/W).toFixed(2)}, ${(p[1]/H).toFixed(2)}`; });
+  /* ---- Prosjektene våkner når de kommer i syne ---- */
+  const scener = $$('.flate');
+  const start = new Map();
+  const vis = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+  scener.forEach(s => vis.observe(s));
+  const les = () => {
+    const h = innerHeight;
+    if (!still) for (const s of scener) {
+      const b = s.getBoundingClientRect(); if (b.top > h * 1.2 || b.bottom < -h) continue;
+      const p = (h - b.top) / h;
+      if (p > .62 && !s.classList.contains('on')) { s.classList.add('on'); start.get(s)?.(); }
+    }
   };
-  render();
-  const scene = document.getElementById('scene-hand');
-  if (fine && !reduce) scene.addEventListener('pointermove', e => { const r = scene.getBoundingClientRect(); tx = (e.clientX - r.left)/r.width - .5; ty = (e.clientY - r.top)/r.height - .5; });
-  scene.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
-  let running = false, raf = 0;
-  const loop = ts => { t = ts; cx += (tx - cx) * .08; cy += (ty - cy) * .08; render(); raf = running ? requestAnimationFrame(loop) : 0; };
-  const vis = new IntersectionObserver(([e]) => { running = e.isIntersecting && !reduce; if (running && !raf) raf = requestAnimationFrame(loop); });
-  vis.observe(scene);
 
-  /* Prikkene i chatten og ringene på fingertuppene står stille når de ikke vises */
-  const idle = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
-  document.querySelectorAll('.scene').forEach(s => idle.observe(s));
+  /* ---- En samtale som skriver seg selv ---- */
+  const chat = $('.ch .body');
+  const spill = async () => {
+    const vent = ms => new Promise(r => setTimeout(r, ms)), scene = chat.closest('.flate');
+    const linjer = $$('.m', chat).map(m => [m.classList.contains('me'), m.textContent.trim()]);
+    const ny = (me, html) => { const m = document.createElement('div'); m.className = `m ny ${me ? 'me' : 'ai'}`; m.innerHTML = html; chat.appendChild(m); return m; };
+    chat.replaceChildren();
+    for (const [me, txt] of linjer) {
+      while (scene.classList.contains('off')) await vent(400);
+      if (me) { await vent(500); ny(true, '').textContent = txt; await vent(500); continue; }
+      const m = ny(false, '<span class="typing"><i></i><i></i><i></i></span>'); if (!txt) return; await vent(1000); m.textContent = ''; // den siste blir stående og skrive
+      for (const ord of txt.split(' ')) { m.textContent += (m.textContent ? ' ' : '') + ord; await vent(55); }
+      await vent(900);
+    }
+  };
+  if (chat && !still) start.set(chat.closest('.flate'), spill);
+
+  /* ---- Hånden: 21 landemerker. Følger musa, og kniper når man trykker ---- */
+  const BASE = [[0,0],[-40,-26],[-76,-60],[-100,-96],[-120,-128],[-36,-124],[-46,-182],[-51,-220],[-55,-254],[0,-134],[0,-200],[0,-242],[0,-280],[36,-126],[43,-184],[47,-220],[51,-250],[68,-108],[83,-152],[91,-180],[98,-206]];
+  const KNIP = { 2: [-82, -70], 3: [-104, -116], 4: [-108, -156], 6: [-66, -172], 7: [-92, -182], 8: [-110, -164] };
+  const E = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]], TIPS = [4, 8, 12, 16, 20];
+  const NS = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return p.appendChild(n); };
+  const g = $('#hand'), scene = $('#scene-hand'), kort = scene.closest('.flate'), gest = $('#gest');
+  const bones = E.map(() => el('line', { class: 'bone' }, g)), halo = el('circle', { class: 'halo', r: 0 }, g);
+  const pts = BASE.map((_, i) => el('circle', { class: TIPS.includes(i) ? 'tip' : 'pt', r: TIPS.includes(i) ? 7 : 3.8 }, g)), labs = TIPS.map(() => el('text', { class: 'lab' }, g));
+  let tx = 0, ty = 0, cx = 0, cy = 0, press = false, grip = 0, klikk = 9, sist = 0, inne = false, var_ = null;
+  const G = en ? ['Open hand', 'Pinch, click'] : ['Åpen hånd', 'Knip, klikk'];
+  const render = (t, dt) => {
+    const auto = !inne && !still && (t % 5.2) > 4.2, mål = press || auto ? 1 : 0;
+    grip += (mål - grip) * Math.min(1, dt * 13); klikk += dt;
+    const ned = grip > .8; if (ned !== var_) { if (ned) klikk = 0; var_ = ned; gest.textContent = G[+ned]; }
+    cx += (tx - cx) * Math.min(1, dt * 7); cy += (ty - cy) * Math.min(1, dt * 7);
+    const a = cx * .3 + Math.sin(t / 1.5) * .03, c = Math.cos(a), s = Math.sin(a), S = 1.18, ox = 372 + cx * 210, oy = 428 + cy * 60 + Math.sin(t / 1.2) * 3;
+    const P = BASE.map(([x, y], i) => { const q = KNIP[i]; if (q) { x += (q[0] - x) * grip; y += (q[1] - y) * grip; } else if (i > 8) { x += Math.sin(t * .9 + i) * 1.2; } return [ox + (x * c - y * s) * S, oy + (x * s + y * c) * S]; });
+    E.forEach(([p, q], i) => { const l = bones[i]; l.setAttribute('x1', P[p][0]); l.setAttribute('y1', P[p][1]); l.setAttribute('x2', P[q][0]); l.setAttribute('y2', P[q][1]); });
+    P.forEach((p, i) => { pts[i].setAttribute('cx', p[0]); pts[i].setAttribute('cy', p[1]); });
+    const u = clamp(klikk / .7); halo.setAttribute('cx', P[4][0]); halo.setAttribute('cy', P[4][1]); halo.setAttribute('r', 8 + 46 * (1 - (1 - u) ** 3)); halo.setAttribute('opacity', 1 - u);
+    TIPS.forEach((k, i) => { const p = P[k], lb = labs[i]; lb.setAttribute('x', p[0] + (i < 2 ? -14 : 14)); lb.setAttribute('y', p[1] - 12); lb.setAttribute('text-anchor', i < 2 ? 'end' : 'start'); lb.setAttribute('opacity', i < 2 ? 1 - grip : 1); lb.textContent = `${(p[0] / 720).toFixed(2)}, ${(p[1] / 460).toFixed(2)}`; });
+  };
+  render(0, .016);
+  if (!still) {
+    scene.addEventListener('pointermove', e => { if (e.pointerType === 'touch' && !press) return; inne = true; const r = $('.cam').getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width - .5, -.9, .55); ty = clamp((e.clientY - r.top) / r.height - .5, -.6, .6); });
+    scene.addEventListener('pointerdown', () => { press = true; }); addEventListener('pointerup', () => { press = false; }); addEventListener('pointercancel', () => { press = false; });
+    scene.addEventListener('pointerleave', () => { tx = ty = 0; inne = false; });
+    let raf = 0; const loop = ts => { const t = ts / 1000; render(t, Math.min(.05, t - sist)); sist = t; raf = kort.classList.contains('off') ? 0 : requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !raf) { kort.classList.remove('off'); raf = requestAnimationFrame(loop); } }).observe(scene);
+  }
+
+  let q = 0; const rull = () => { if (!q) q = requestAnimationFrame(() => { q = 0; les(); }); };
+  if (still) scener.forEach(s => s.classList.add('on'));
+  addEventListener('scroll', rull, { passive: true }); addEventListener('resize', rull); les();
 }
 </script>
 <script src="/horisont.js?v=38783e19" defer></script>
